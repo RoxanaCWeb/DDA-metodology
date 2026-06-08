@@ -44,3 +44,7 @@ artifacts:
       - origin      # ID del PRD que originó esta HU
 
 inputs_path: 1-inputs/                       # Carpeta con mails, PDFs, capturas, notas crudas del cliente
+
+proto:
+  path: 3-proto/                             # Prototipo React (boilerplate base, no linkedado al repo original)
+  stack: react-ts-vite                       # Para referencia de los sub-agentes
