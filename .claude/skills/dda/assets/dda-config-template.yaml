@@ -1,0 +1,46 @@
+# dda-config.yaml — Configuración del flujo Discovery-Driven Analysis
+# Colocar en la raíz del repo. Los paths son relativos a la raíz del repo.
+
+project: {nombre-del-proyecto}
+language: es   # Idioma de los artefactos generados
+
+artifacts:
+
+  brief:
+    path: 2-brief/                          # Carpeta donde se guardan los briefs
+    naming: brief-{module}-{n}.md           # {module} = nombre en minúsculas, {n} = número secuencial con ceros (001, 002)
+    frontmatter_required:
+      - id          # Ej: disc-visitas-001
+      - type        # Siempre: brief
+      - modulo      # Nombre del módulo en minúsculas
+      - version     # Empieza en 1.0
+      - status      # draft | review | aprobado
+      - date        # YYYY-MM-DD
+      - origin      # Fuentes usadas: "mail Guido, doc Alcance 2026"
+
+  ost:
+    enabled: false                          # Activar solo si el módulo es complejo o tiene muchas oportunidades
+    path: 6-docu-general/                   # Carpeta donde se guardan los OSTs
+    naming: ost-{module}.md                 # Un OST por módulo
+
+  prd:
+    path: 4-prd/                            # Carpeta donde se guardan los PRDs
+    naming: PRD-{Module}-v{N}.{M}.md        # {Module} = PascalCase, {N}.{M} = versión semántica
+    frontmatter_required:
+      - epic        # Nombre del módulo/épica
+      - roles       # Roles relevantes: BO, Preventor
+      - status      # draft | en-revision | aprobado
+
+  hu:
+    path: 5-hu/                             # Carpeta raíz de HUs
+    naming: hu-{module}-{n}.md              # Las HUs se agrupan en subcarpetas por épica
+    frontmatter_required:
+      - id          # Ej: HU-1.0.1-ROAM
+      - type        # Siempre: hu
+      - modulo      # Nombre del módulo
+      - version     # Versión del PRD del que deriva
+      - status      # draft | review | aprobado
+      - date        # YYYY-MM-DD
+      - origin      # ID del PRD que originó esta HU
+
+inputs_path: 1-inputs/                      # Carpeta con mails, PDFs, capturas, notas crudas del cliente
