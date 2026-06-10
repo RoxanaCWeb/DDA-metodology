@@ -216,6 +216,96 @@ origin: PRD-ROAM-v1.5
 
 Si la HU tiene un `[POR DEFINIR]` que hace los escenarios principales ambiguos: `status: blocked`.
 
+### 15. Contexto de dominio — cuándo incluirlo
+
+La sección "Contexto de Dominio" es obligatoria cuando
+el módulo tiene términos que un dev que no conoce el
+dominio no podría inferir solo leyendo la HU.
+
+Criterio concreto — incluir si alguno de estos aplica:
+- El término tiene un significado específico del negocio
+  distinto al uso común (ej: "gestión" en una ART no es
+  "management" genérico — es una respuesta formal a la SRT)
+- El término es una sigla o abreviatura del dominio
+  (SRT, ART, expediente, liquidador)
+- El flujo depende de un estado cuyo nombre no es autoexplicativo
+
+Las definiciones se copian del PRD o del ENGRAM.md.
+Nunca redefinir un término que ya está en el ENGRAM.
+
+### 16. Datos de prueba concretos en escenarios de error
+
+Los escenarios de error SIEMPRE usan valores concretos,
+nunca descripciones genéricas.
+
+MAL: "Dado que el liquidador ingresa datos inválidos"
+BIEN: "Dado que el liquidador ingresa fecha_vencimiento: '2020-01-01'"
+
+MAL: "Cuando intenta guardar con campos incompletos"
+BIEN: "Cuando intenta guardar con expediente_id: null"
+
+Regla: si el escenario no tiene un valor concreto que
+un dev pueda usar directamente en un test → no está listo.
+
+Fuentes para los valores concretos:
+- Valores de borde: 0, -1, null, string vacío, fecha pasada
+- Valores inválidos por formato: "usuario@" (email sin dominio)
+- Valores que violan reglas de negocio del PRD
+
+### 17. Checklist de escenarios implícitos
+
+Al final de los Criterios de Aceptación, antes de la sección
+"Datos y Reglas de Negocio", incluir siempre este checklist:
+
+```markdown
+### Checklist de escenarios implícitos
+
+Antes de cerrar esta HU verificar que están cubiertos:
+
+- [ ] Prerrequisito no cumplido → {escenario o ⚠️ pendiente}
+- [ ] Campo requerido nulo o vacío → {escenario o ⚠️ pendiente}
+- [ ] Acción en estado inválido → {escenario o ⚠️ pendiente}
+- [ ] Registro modificado concurrentemente → {escenario o ⚠️ pendiente}
+```
+
+Para cada ítem:
+- Si el escenario ya está cubierto → referenciar cuál
+- Si depende de [POR DEFINIR] → marcar como ⚠️ pendiente
+- Si no aplica a esta HU → tacharlo con ~~texto~~ y explicar por qué
+
+Este checklist es lo que garantiza que el agente SDD no
+encuentra casos no manejados en producción.
+
+### 18. Dependencias con motivo y tipo reemplaza
+
+Las dependencias tienen siempre motivo explícito y
+admiten tres tipos:
+
+```yaml
+dependencias:
+  - id: HU-1.0.1-MODULO-descripcion
+    tipo: bloqueante
+    motivo: >
+      Necesito que {entidad} exista en DB
+      para poder asociar {esta entidad}
+
+  - id: HU-1.0.3-MODULO-descripcion
+    tipo: referencial
+    motivo: >
+      Puedo implementar el formulario pero no
+      puedo probar el flujo completo sin esto
+
+  - id: HU-0.9.2-MODULO-descripcion
+    tipo: reemplaza
+    motivo: >
+      Esta HU reemplaza la versión anterior que
+      tenía el flujo de aprobación incorrecto
+```
+
+El tipo reemplaza se usa cuando hay iteraciones sobre
+HUs de versiones anteriores del mismo módulo.
+Sin motivo explícito → la dependencia está incompleta.
+
 ### 14. Ubicación de archivos
 
 Las HUs se guardan en la subcarpeta de la épica y versión dentro de `artifacts.hu.path`:
@@ -270,18 +360,27 @@ Ejemplo: `5-hu/ROAM/ROAM-v1.5/HU-1.5.1-ROAM-boton-lugar-trabajo.md`
 ### Happy Path
 
 #### Escenario: {Nombre descriptivo}
-**Dado que** ...,
-**Cuando** ...,
-**Entonces** ...
+**Dado que** {contexto con valores concretos si aplica},
+**Cuando** {acción del actor},
+**Entonces** {resultado observable y verificable}
 
 ---
 
 ### Escenarios de Error / Edge Cases
 
 #### Escenario: {Nombre descriptivo}
-**Dado que** ...,
-**Cuando** ...,
-**Entonces** ...
+**Dado que** {contexto},
+**Cuando** {acción con valor concreto — ej: campo: "valor"},
+**Entonces** {mensaje de error exacto o comportamiento}
+
+---
+
+### Checklist de escenarios implícitos
+
+- [ ] Prerrequisito no cumplido → {escenario que lo cubre o ⚠️ pendiente}
+- [ ] Campo requerido nulo o vacío → {escenario que lo cubre o ⚠️ pendiente}
+- [ ] Acción en estado inválido → {escenario que lo cubre o ⚠️ pendiente}
+- [ ] Registro modificado concurrentemente → {escenario que lo cubre o ⚠️ pendiente}
 
 ## Datos y Reglas de Negocio
 (opcional — solo si hay cálculos, validaciones o reglas explícitas en el PRD)
@@ -298,7 +397,9 @@ Ejemplo: `5-hu/ROAM/ROAM-v1.5/HU-1.5.1-ROAM-boton-lugar-trabajo.md`
 \`\`\`yaml
 dependencias:
   - id: {HU-ID-completo}
-    tipo: bloqueante | referencial
+    tipo: bloqueante | referencial | reemplaza
+    motivo: >
+      {por qué existe esta dependencia — una oración}
 \`\`\`
 
 ## Acceptance Checklist
@@ -328,6 +429,16 @@ mem_save(
             [SUGERENCIA] pendientes de confirmar: {lista si las hay}."
 )
 ```
+
+---
+
+## Changelog
+
+| Versión | Fecha | Autor | Cambios |
+|---------|-------|-------|---------|
+| 2.1 | 2026-06-10 | Analisis IA | CP15: criterio explícito para contexto de dominio. CP16: datos de prueba concretos en escenarios de error. CP17: checklist de escenarios implícitos obligatorio. CP18: dependencias con motivo y tipo reemplaza. |
+| 2.0 | — | Rox | Versión con PREGUNTAR vs SUGERIR y escenarios implícitos |
+| 1.0 | — | Rox | Versión inicial |
 
 ---
 
