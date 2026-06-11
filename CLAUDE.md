@@ -30,7 +30,8 @@ log-modulos.md     # Estado de todos los módulos
 ## Flujo de trabajo
 
 ```
-[Opcional] Repo existente → /dda-learn-from-repo → ENGRAM.md pre-poblado
+[Opcional] /dda-learn-from-repo → aprende contexto del proyecto existente
+           /dda-learn-from-app  → aprende contexto navegando la app
                                      ↓
 [Opcional] Texto crudo del cliente → /dda-suggest → scope + funcionalidades
                                      ↓
@@ -75,6 +76,8 @@ Antes de arrancar, editar `dda-config.yaml` en la raíz con:
 |---------|----------|
 | `/dda-suggest` | Analiza texto crudo del cliente y propone scope + funcionalidades |
 | `/dda-from-meeting` | Flujo específico para transcripciones Tactiq / Google Meet |
+| `/dda-learn-from-repo {path}` | Aprende el contexto de un proyecto existente leyendo su repositorio |
+| `/dda-learn-from-app {url}` | Aprende el contexto de un proyecto existente navegando la app desplegada |
 
 ### Discovery (nuevo — opcional)
 
@@ -189,7 +192,7 @@ que ya están documentadas en el ENGRAM o en artefactos aprobados.
 
 | Versión | Fecha | Autor | Cambios |
 |---------|-------|-------|---------|
-| 1.3 | 2026-06-11 | Analisis IA | Skill nueva: dda-learn-from-repo — aprende del repo existente y puebla ENGRAM.md |
+| 1.3 | 2026-06-10 | Analisis IA | Skills nuevas: dda-learn-from-repo y dda-learn-from-app — aprendizaje de contexto desde proyectos existentes |
 | 1.2 | 2026-06-10 | Analisis IA | Skill nueva: dda-qa-review — revisión estática QA de HUs contra PRD |
 | 1.1 | 2026-06-10 | Analisis IA | Skills nuevas: suggest, from-meeting, discovery, domain, artifacts, diagrams, doc, export. Carpetas nuevas: 7-discovery, 8-diagrams, 9-artifacts, 10-export. Sección ENGRAM. |
 | 1.0 | — | Rox | Versión inicial DDA |
