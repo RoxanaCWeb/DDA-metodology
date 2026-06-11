@@ -95,15 +95,15 @@ Cruzar cada HU contra el PRD:
 ### 6. FASE ANALIZA — inventario antes del análisis
 
 Antes de generar hallazgos, mostrar al usuario:
+
 QA Review — inventario de {modulo}:
-PRD: {nombre del archivo} (status: {status})
-HUs: {N} archivos
 
-{ID}: {título} (status: {status})
-{ID}: {título} (status: {status})
+- **PRD:** {nombre del archivo} (status: {status})
+- **HUs:** {N} archivos
+  - {ID}: {título} (status: {status})
+  - {ID}: {título} (status: {status})
 
-Voy a analizar las HUs contra el PRD.
-¿Procedo?
+Voy a analizar las HUs contra el PRD. ¿Procedo?
 
 Esperar confirmación antes de continuar.
 

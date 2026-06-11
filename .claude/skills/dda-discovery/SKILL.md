@@ -53,12 +53,13 @@ Antes de analizar, leer ENGRAM.md para:
 ### 4. FASE ANALIZA — presentar comprensión primero
 
 Antes de proponer los documentos, mostrar al usuario:
+
 Leí el Brief de {módulo}. Para el discovery entendí:
 
-Problema central: {una oración}
-Actor principal afectado: {actor}
-Mayor dolor evidenciado: {PP con cita}
-Principal incertidumbre: {qué no está claro}
+- **Problema central:** {una oración}
+- **Actor principal afectado:** {actor}
+- **Mayor dolor evidenciado:** {PP con cita}
+- **Principal incertidumbre:** {qué no está claro}
 
 ¿Es correcto? ¿Arranco con el Brief ejecutivo?
 
@@ -249,11 +250,12 @@ Archivos: brief-exec-{modulo}-{NNN}.md, canvas-{modulo}-{NNN}.md"
 ---
 
 ## Al terminar
+
 Discovery completado para {modulo}.
-Archivos guardados en 7-discovery/.
-Próximo paso sugerido: /dda-continue {modulo}
-→ El Brief ejecutivo y el Canvas van a alimentar
-el contexto de la iteración del PRD.
+
+- Archivos guardados en `7-discovery/`
+- Próximo paso sugerido: `/dda-continue {modulo}`
+- El Brief ejecutivo y el Canvas van a alimentar el contexto de la iteración del PRD.
 
 ---
 

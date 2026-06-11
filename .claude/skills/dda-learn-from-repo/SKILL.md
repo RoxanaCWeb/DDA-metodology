@@ -48,20 +48,12 @@ Si el alcance no está claro → preguntar antes de leer.
 
 ### 2. Orden de lectura — de más a menos confiable
 
-Schema de DB (schema.sql, schema.prisma, migrations/)
-→ Fuente más confiable — refleja exactamente qué existe
-Modelos / entidades del dominio
-→ models/, entities/, domain/, types/
-Servicios y lógica de negocio
-→ services/, use-cases/, handlers/
-Endpoints / controllers
-→ routes/, controllers/, resolvers/
-Tests
-→ tests/, spec/, test/
-→ Los tests documentan comportamiento esperado
-README y documentación interna
-→ README.md, docs/, ARCHITECTURE.md
-
+1. **Schema de DB** (`schema.sql`, `schema.prisma`, `migrations/`) — fuente más confiable
+2. **Modelos / entidades del dominio** (`models/`, `entities/`, `domain/`, `types/`)
+3. **Servicios y lógica de negocio** (`services/`, `use-cases/`, `handlers/`)
+4. **Endpoints / controllers** (`routes/`, `controllers/`, `resolvers/`)
+5. **Tests** (`tests/`, `spec/`, `test/`) — documentan comportamiento esperado
+6. **README y documentación interna** (`README.md`, `docs/`, `ARCHITECTURE.md`)
 
 Priorizá siempre el schema y los modelos. Si el repo es grande
 empezá por ahí y preguntá si el usuario quiere profundizar más.
@@ -92,17 +84,19 @@ Los AMBIGUOS se presentan al usuario para que confirme antes de guardar.
 ### 5. FASE ANALIZA — inventario antes del análisis
 
 Antes de extraer conocimiento, mostrar al usuario qué encontró:
-Inventario del repo {nombre}:
-Schema de DB:     ✓ encontrado en {path}
-Modelos:          ✓ {N} archivos en {path}
-Servicios:        ✓ {N} archivos en {path}
-Tests:            ✓ {N} archivos en {path}
-README:           ✓ encontrado
-Entidades detectadas a primera vista:
 
-{entidad 1}
-{entidad 2}
-{entidad 3}
+Inventario del repo {nombre}:
+
+- Schema de DB: ✓ encontrado en `{path}`
+- Modelos: ✓ {N} archivos en `{path}`
+- Servicios: ✓ {N} archivos en `{path}`
+- Tests: ✓ {N} archivos en `{path}`
+- README: ✓ encontrado
+
+Entidades detectadas a primera vista:
+- {entidad 1}
+- {entidad 2}
+- {entidad 3}
 
 ¿Procedo con el análisis completo?
 
@@ -112,33 +106,35 @@ Esperar confirmación antes de continuar.
 
 Mostrar el conocimiento extraído organizado por tipo
 antes de escribir en el ENGRAM:
-ENTIDADES DEL DOMINIO
-─────────────────────
-{Entidad}: {campos principales} — estados: {lista}
-Relaciones: {relaciones con otras entidades}
-Fuente: {path del archivo}
-ACTORES Y PERMISOS
-──────────────────
-{Actor}: puede {lista de acciones}
-Fuente: {path del archivo o tabla de permisos}
-REGLAS DE NEGOCIO
-─────────────────
-RN-001: {regla en lenguaje de negocio}
-Fuente: {path} — {CONFIRMADO / INFERIDO}
-RN-002: {regla}
-Fuente: {path} — {CONFIRMADO / INFERIDO}
-FLUJOS PRINCIPALES
-──────────────────
-{Nombre del flujo}: {pasos en lenguaje de negocio}
-Fuente: {path}
-DECISIONES TÉCNICAS RELEVANTES
-───────────────────────────────
-{Decisión que impacta en futuros desarrollos}
-Fuente: {path}
-AMBIGÜEDADES — necesito que confirmes
-──────────────────────────────────────
-AMB-01: {descripción de lo ambiguo}
-¿Cómo es realmente?
+
+## Entidades del dominio
+
+- **{Entidad}:** {campos principales} — estados: {lista}
+  - Relaciones: {relaciones con otras entidades}
+  - Fuente: `{path del archivo}`
+
+## Actores y permisos
+
+- **{Actor}:** puede {lista de acciones}
+  - Fuente: `{path del archivo o tabla de permisos}`
+
+## Reglas de negocio
+
+- **RN-001:** {regla en lenguaje de negocio} — Fuente: `{path}` [{CONFIRMADO / INFERIDO}]
+- **RN-002:** {regla} — Fuente: `{path}` [{CONFIRMADO / INFERIDO}]
+
+## Flujos principales
+
+- **{Nombre del flujo}:** {pasos en lenguaje de negocio} — Fuente: `{path}`
+
+## Decisiones técnicas relevantes
+
+- {Decisión que impacta en futuros desarrollos} — Fuente: `{path}`
+
+## Ambigüedades — necesito que confirmes
+
+- **AMB-01:** {descripción de lo ambiguo} — ¿Cómo es realmente?
+
 ¿Confirmás este análisis para escribirlo en el ENGRAM?
 
 ### 7. FASE VALIDA — escribir en ENGRAM con señal explícita
@@ -218,17 +214,19 @@ CTX-001: La tabla expedientes tiene 800k+ registros — queries sin índice
 ---
 
 ## Al terminar
-Aprendizaje completado del repo {nombre}.
-Agregado al ENGRAM.md:
-✓ {N} entidades del dominio
-✓ {N} actores con permisos
-✓ {N} reglas de negocio
-✓ {N} decisiones de arquitectura
-✓ {N} items de contexto no obvio
-Ambigüedades resueltas: {N}
-Inferencias marcadas: {N}
+
+Aprendizaje completado del repo {nombre}. Agregado al ENGRAM.md:
+
+- ✓ {N} entidades del dominio
+- ✓ {N} actores con permisos
+- ✓ {N} reglas de negocio
+- ✓ {N} decisiones de arquitectura
+- ✓ {N} items de contexto no obvio
+- Ambigüedades resueltas: {N}
+- Inferencias marcadas: {N}
+
 El proyecto está listo para recibir módulos nuevos.
-Próximo paso: /dda-suggest o /dda-new {modulo}
+Próximo paso: `/dda-suggest` o `/dda-new {modulo}`
 
 ---
 

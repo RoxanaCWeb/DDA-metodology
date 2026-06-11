@@ -37,15 +37,17 @@ Requiere al menos Brief + PRD aprobados para arrancar.
 ### 2. Inventariar qué existe antes de escribir
 
 Antes de generar, listar qué artefactos existen para el módulo:
+
 Artefactos disponibles para {modulo}:
-✓ Brief: brief-{modulo}-001.md
-✓ PRD: PRD-{Modulo}-v1.0.md
-✓ HUs: {N} archivos
-✓ Discovery: brief-exec + canvas
-⬜ Diagramas: no generados aún
-⬜ Artefactos adicionales: no generados aún
-El documento va a incluir todo lo que existe.
-¿Arranco?
+
+- ✓ Brief: `brief-{modulo}-001.md`
+- ✓ PRD: `PRD-{Modulo}-v1.0.md`
+- ✓ HUs: {N} archivos
+- ✓ Discovery: brief-exec + canvas
+- ⬜ Diagramas: no generados aún
+- ⬜ Artefactos adicionales: no generados aún
+
+El documento va a incluir todo lo que existe. ¿Arranco?
 
 Esperar confirmación antes de continuar.
 
@@ -68,17 +70,18 @@ Sin jerga técnica innecesaria. Sin abreviaciones sin explicar.
 
 Antes de generar el documento completo, proponer la estructura
 con los títulos de las secciones y una línea por sección:
+
 Estructura del documento para {modulo}:
 
-Resumen ejecutivo — problema, solución, criterio de éxito
-El problema — as-is, pain points, causa raíz
-Actores — tabla del PRD
-Solución propuesta — alcance, métricas
-Flujos del sistema — {N} flujos del PRD
-Historias de usuario — tabla resumen de {N} HUs
-Diagramas — {tipos disponibles}
-Pendientes y riesgos — {N} [POR DEFINIR]
-Glosario — términos del ENGRAM
+1. Resumen ejecutivo — problema, solución, criterio de éxito
+2. El problema — as-is, pain points, causa raíz
+3. Actores — tabla del PRD
+4. Solución propuesta — alcance, métricas
+5. Flujos del sistema — {N} flujos del PRD
+6. Historias de usuario — tabla resumen de {N} HUs
+7. Diagramas — {tipos disponibles}
+8. Pendientes y riesgos — {N} [POR DEFINIR]
+9. Glosario — términos del ENGRAM
 
 ¿Arranco con el documento completo?
 
@@ -296,9 +299,9 @@ Artefactos incluidos: {lista}.
 ---
 
 ## Al terminar
-Documento guardado en 10-export/{modulo}-analisis-{fecha}.md
-¿Querés que también genere el export SDD completo
-con todos los archivos técnicos? → /dda-export {modulo}
+
+Documento guardado en `10-export/{modulo}-analisis-{fecha}.md`.
+¿Querés que también genere el export SDD completo con todos los archivos técnicos? → `/dda-export {modulo}`
 
 ---
 

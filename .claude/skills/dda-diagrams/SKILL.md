@@ -34,13 +34,14 @@ Requiere PRD aprobado como mínimo.
 
 Al ejecutar /dda-diagrams {modulo}, mostrar siempre el menú
 de selección antes de hacer cualquier otra cosa:
+
 ¿Qué diagramas querés generar para {modulo}?
 
-Diagrama de flujo principal (flowchart TD)
-Diagrama de secuencia (sequenceDiagram)
-Diagrama BPMN con swimlanes (flowchart LR)
-Diagrama de casos de uso UML
-DER — Diagrama Entidad-Relación (erDiagram)
+1. Diagrama de flujo principal (flowchart TD)
+2. Diagrama de secuencia (sequenceDiagram)
+3. Diagrama BPMN con swimlanes (flowchart LR)
+4. Diagrama de casos de uso UML
+5. DER — Diagrama Entidad-Relación (erDiagram)
 
 Ingresá los números separados por coma, o "todos":
 
@@ -52,12 +53,13 @@ No inventar flujos, actores ni entidades que no estén documentados.
 ### 4. FASE ANALIZA — verificar antes de proponer
 
 Antes de cada diagrama, listar qué elementos va a incluir:
+
 Para el diagrama de flujo de {modulo} voy a incluir:
 
-Actores: {lista del PRD}
-Estados: {lista de la tabla de estados}
-Decisiones clave: {lista de gateways}
-Flujos alternativos: {lista}
+- **Actores:** {lista del PRD}
+- **Estados:** {lista de la tabla de estados}
+- **Decisiones clave:** {lista de gateways}
+- **Flujos alternativos:** {lista}
 
 ¿Es correcto o ajustamos algo antes de generar?
 
@@ -119,12 +121,15 @@ Guardar en engram al terminar todos
 ## Sintaxis Mermaid por tipo
 
 ### Diagrama de flujo principal
+
+```mermaid
 flowchart TD
 A([inicio]) --> B[paso del proceso]
 B --> C{decisión}
 C -->|sí| D[acción]
 C -->|no| E[acción alternativa]
 D --> F([fin])
+```
 
 Reglas:
 - `flowchart TD` — flujo vertical
@@ -138,6 +143,8 @@ Reglas:
 ---
 
 ### Diagrama de secuencia
+
+```mermaid
 sequenceDiagram
 participant U as Usuario
 participant S as Sistema
@@ -149,6 +156,7 @@ S-->>U: respuesta
 opt condición opcional
 S->>U: mensaje opcional
 end
+```
 
 Reglas:
 - Declarar participantes al inicio con alias descriptivos
@@ -159,6 +167,8 @@ Reglas:
 ---
 
 ### Diagrama BPMN con swimlanes
+
+```mermaid
 flowchart LR
 subgraph Actor1
 A([inicio]) --> B[tarea manual]
@@ -173,6 +183,7 @@ end
 C -->|sí| D
 D --> F
 F --> G([fin])
+```
 
 Reglas:
 - `flowchart LR` — flujo horizontal
@@ -185,6 +196,8 @@ Reglas:
 ---
 
 ### Diagrama de casos de uso UML
+
+```mermaid
 flowchart TB
 subgraph Sistema
 CU1((caso de uso 1))
@@ -194,6 +207,7 @@ A([Actor1]) --> CU1
 A --> CU2
 B([Actor2]) --> CU2
 CU1 -.->|include| CU2
+```
 
 Reglas:
 - `flowchart TB`
@@ -206,6 +220,8 @@ Reglas:
 ---
 
 ### DER — Diagrama Entidad-Relación
+
+```mermaid
 erDiagram
 EXPEDIENTE {
 uuid id PK
@@ -219,6 +235,7 @@ uuid expediente_id FK
 date fecha_vencimiento
 }
 EXPEDIENTE ||--o{ GESTION : "tiene"
+```
 
 Reglas:
 - Entidades en MAYUSCULAS

@@ -34,16 +34,18 @@ Requiere al menos Brief + PRD aprobados para exportar.
 ### 2. Verificar estado de artefactos antes de exportar
 
 Antes de cualquier otra acción, verificar qué existe y qué estado tiene:
+
 Verificando artefactos para export de {modulo}:
-✓ Brief:     brief-{modulo}-001.md (aprobado)
-✓ PRD:       PRD-{Modulo}-v1.0.md (aprobado)
-✓ HUs:       {N} archivos ({N} aprobadas, {N} draft)
-⚠️ Discovery: no existe — se exportará sin él
-⚠️ Diagramas: no existen — se exportará sin ellos
-⚠️ Brief IA:  no existe — ¿generarlo antes de exportar?
-⚠️ [POR DEFINIR] pendientes: {N} — se listarán en el README
-¿Querés generar el Brief IA antes de exportar?
-¿Procedo con el export?
+
+- ✓ Brief: `brief-{modulo}-001.md` (aprobado)
+- ✓ PRD: `PRD-{Modulo}-v1.0.md` (aprobado)
+- ✓ HUs: {N} archivos ({N} aprobadas, {N} draft)
+- ⚠️ Discovery: no existe — se exportará sin él
+- ⚠️ Diagramas: no existen — se exportará sin ellos
+- ⚠️ Brief IA: no existe — ¿generarlo antes de exportar?
+- ⚠️ [POR DEFINIR] pendientes: {N} — se listarán en el README
+
+¿Querés generar el Brief IA antes de exportar? ¿Procedo con el export?
 
 Esperar confirmación antes de continuar.
 
@@ -205,14 +207,17 @@ Listo para: {pipeline SDD / Claude Code / DDA}."
 ---
 
 ## Al terminar
-Export completado en 10-export/{modulo}-{fecha}/
+
+Export completado en `10-export/{modulo}-{fecha}/`.
+
 Contenido:
-✓ README-SDD.md
-✓ ENGRAM.md (filtrado)
-✓ {lista de artefactos copiados}
+- ✓ README-SDD.md
+- ✓ ENGRAM.md (filtrado)
+- ✓ {lista de artefactos copiados}
+
 Próximos pasos:
-→ /sdd-explore {modulo} para arrancar el desarrollo
-→ Compartir el directorio con el equipo de desarrollo
+- `/sdd-explore {modulo}` para arrancar el desarrollo
+- Compartir el directorio con el equipo de desarrollo
 
 ---
 

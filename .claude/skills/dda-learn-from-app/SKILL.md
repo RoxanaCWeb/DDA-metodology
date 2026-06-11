@@ -47,24 +47,24 @@ Nunca intentar adivinar credenciales ni saltear autenticación.
 No recorrés cada pantalla sin orden.
 Seguís este orden de prioridad:
 
-Estructura de navegación principal
-→ Qué módulos y secciones existen
-→ Qué actores tienen acceso a qué secciones
-Entidades principales
-→ Listados y grillas → qué entidades existen y sus campos
-→ Formularios de alta → campos requeridos y opcionales
-→ Vistas de detalle → campos y relaciones
-Flujos de trabajo
-→ Botones de acción → qué transiciones son posibles
-→ Estados visibles → ciclo de vida de las entidades
-→ Permisos → qué puede hacer cada rol
-Reglas de validación
-→ Mensajes de error → reglas de negocio explícitas
-→ Campos deshabilitados → restricciones por estado o rol
-→ Confirmaciones → acciones irreversibles
-Integraciones visibles
-→ Referencias a sistemas externos
-→ Datos que vienen de otro sistema
+1. **Estructura de navegación principal**
+   - Qué módulos y secciones existen
+   - Qué actores tienen acceso a qué secciones
+2. **Entidades principales**
+   - Listados y grillas — qué entidades existen y sus campos
+   - Formularios de alta — campos requeridos y opcionales
+   - Vistas de detalle — campos y relaciones
+3. **Flujos de trabajo**
+   - Botones de acción — qué transiciones son posibles
+   - Estados visibles — ciclo de vida de las entidades
+   - Permisos — qué puede hacer cada rol
+4. **Reglas de validación**
+   - Mensajes de error — reglas de negocio explícitas
+   - Campos deshabilitados — restricciones por estado o rol
+   - Confirmaciones — acciones irreversibles
+5. **Integraciones visibles**
+   - Referencias a sistemas externos
+   - Datos que vienen de otro sistema
 
 
 ### 3. Clasificar cada hallazgo
@@ -81,57 +81,64 @@ necesitan confirmación fuera de la UI.
 ### 4. Limitaciones conocidas de este método
 
 Documentar siempre al inicio del reporte:
-Limitaciones de este análisis:
 
-La lógica interna del servidor no es visible
-Las reglas de validación del backend pueden diferir de las del frontend
-Los permisos granulares pueden no ser visibles sin testear cada acción
-Los datos mock o de prueba pueden distorsionar el análisis
-Las pantallas no visitadas no están documentadas
+**Limitaciones de este análisis:**
+
+- La lógica interna del servidor no es visible
+- Las reglas de validación del backend pueden diferir de las del frontend
+- Los permisos granulares pueden no ser visibles sin testear cada acción
+- Los datos mock o de prueba pueden distorsionar el análisis
+- Las pantallas no visitadas no están documentadas
 
 
 ### 5. FASE ANALIZA — mapa de navegación primero
 
 Antes de analizar en profundidad, mostrar el mapa de la app:
-Mapa de navegación — {nombre de la app}:
-Módulos detectados:
-├── {Módulo 1} — {descripción en 1 línea}
-├── {Módulo 2} — {descripción en 1 línea}
-└── {Módulo 3} — {descripción en 1 línea}
-Roles detectados:
 
-{Rol 1} — accede a: {módulos}
-{Rol 2} — accede a: {módulos}
+Mapa de navegación — {nombre de la app}:
+
+**Módulos detectados:**
+- {Módulo 1} — {descripción en 1 línea}
+- {Módulo 2} — {descripción en 1 línea}
+- {Módulo 3} — {descripción en 1 línea}
+
+**Roles detectados:**
+- {Rol 1} — accede a: {módulos}
+- {Rol 2} — accede a: {módulos}
 
 ¿Profundizo en todos los módulos o me enfocás en alguno específico?
 
 Esperar confirmación o foco antes de continuar.
 
 ### 6. FASE PROPONE — presentar conocimiento extraído
-ENTIDADES DETECTADAS
-────────────────────
-{Entidad}: campos observados en formularios y listados
-Estados visibles: {lista}
-Acciones posibles: {lista}
-Fuente: {pantalla o URL}
-ACTORES Y ACCESO
-────────────────
-{Actor/Rol}: módulos a los que accede
-Acciones que puede realizar: {lista}
-Acciones que NO puede realizar: {lista observada}
-Fuente: {pantalla o comportamiento observado}
-REGLAS DE NEGOCIO OBSERVADAS
-─────────────────────────────
-RN-001: {regla — del mensaje de validación o comportamiento}
-Fuente: {pantalla} — OBSERVABLE
-Ejemplo: "No se puede cerrar un expediente sin resolución"
-FLUJOS OBSERVADOS
-─────────────────
-{Nombre del flujo}: {pasos observados}
-Fuente: {pantallas recorridas}
-GAPS — NO OBSERVABLE DESDE LA UI
-──────────────────────────────────
-GAP-001: {qué no se pudo determinar} — necesita confirmación
+
+## Entidades detectadas
+
+- **{Entidad}:** campos observados en formularios y listados
+  - Estados visibles: {lista}
+  - Acciones posibles: {lista}
+  - Fuente: `{pantalla o URL}`
+
+## Actores y acceso
+
+- **{Actor/Rol}:** módulos a los que accede
+  - Acciones que puede realizar: {lista}
+  - Acciones que NO puede realizar: {lista observada}
+  - Fuente: `{pantalla o comportamiento observado}`
+
+## Reglas de negocio observadas
+
+- **RN-001:** {regla — del mensaje de validación o comportamiento} — Fuente: `{pantalla}` [OBSERVABLE]
+  - Ejemplo: "No se puede cerrar un expediente sin resolución"
+
+## Flujos observados
+
+- **{Nombre del flujo}:** {pasos observados} — Fuente: `{pantallas recorridas}`
+
+## Gaps — no observable desde la UI
+
+- **GAP-001:** {qué no se pudo determinar} — necesita confirmación
+
 ¿Confirmás este análisis para escribirlo en el ENGRAM?
 
 ### 7. FASE VALIDA — escribir en ENGRAM con señal explícita
@@ -204,17 +211,19 @@ GAP-002: Los permisos exactos del rol Auditor no fueron observados —
 ---
 
 ## Al terminar
-Aprendizaje completado desde la app {url}.
-Agregado al ENGRAM.md:
-✓ {N} entidades del dominio
-✓ {N} actores con acceso observado
-✓ {N} reglas de negocio observadas
-✓ {N} flujos documentados
-Gaps identificados: {N} — requieren confirmación fuera de la UI
-Discrepancias con el repo: {N} — revisar con el equipo técnico
+
+Aprendizaje completado desde la app {url}. Agregado al ENGRAM.md:
+
+- ✓ {N} entidades del dominio
+- ✓ {N} actores con acceso observado
+- ✓ {N} reglas de negocio observadas
+- ✓ {N} flujos documentados
+- Gaps identificados: {N} — requieren confirmación fuera de la UI
+- Discrepancias con el repo: {N} — revisar con el equipo técnico
+
 Próximo paso recomendado:
-→ Confirmar los GAP-XXX con el equipo
-→ /dda-suggest o /dda-new {modulo} para arrancar
+- Confirmar los GAP-XXX con el equipo
+- `/dda-suggest` o `/dda-new {modulo}` para arrancar
 
 ---
 

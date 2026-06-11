@@ -46,13 +46,14 @@ Si no se cumple el prerequisito → informar al usuario y detener.
 
 Al ejecutar /dda-artifacts {modulo}, mostrar siempre el menú
 de selección antes de hacer cualquier otra cosa:
+
 ¿Qué artefactos querés generar para {modulo}?
 
-OST — Opportunity Solution Tree
-JTBD — Jobs To Be Done + User Stories
-Casos de prueba (Given/When/Then)
-Especificaciones técnicas
-Brief para agente IA (SDD-compatible)
+1. OST — Opportunity Solution Tree
+2. JTBD — Jobs To Be Done + User Stories
+3. Casos de prueba (Given/When/Then)
+4. Especificaciones técnicas
+5. Brief para agente IA (SDD-compatible)
 
 Ingresá los números separados por coma, o "todos":
 

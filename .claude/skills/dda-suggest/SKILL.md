@@ -95,12 +95,14 @@ BIEN: "El liquidador registra y gestiona el expediente
 
 Si el input es una transcripción de reunión, antes de proponer
 funcionalidades mostrar:
-RESUMEN DE LA REUNIÓN
-─────────────────────
-Participantes: {lista — separar cliente de equipo interno}
-Temas principales: {lista}
-Decisiones confirmadas: {lista}
-Quedó sin resolver: {lista}
+
+## Resumen de la reunión
+
+- **Participantes:** {lista — separar cliente de equipo interno}
+- **Temas principales:** {lista}
+- **Decisiones confirmadas:** {lista}
+- **Quedó sin resolver:** {lista}
+
 ¿Arranco con las sugerencias de proyecto y funcionalidades?
 
 Esperar confirmación antes de continuar.
@@ -108,54 +110,60 @@ Esperar confirmación antes de continuar.
 ### 8. FASE PROPONE — formato de propuesta completo
 
 Mostrar en el chat, NO crear archivos todavía:
+
 Analizé el texto. Esto es lo que entendí:
-─────────────────────────────────────────
-PROYECTO SUGERIDO
-─────────────────────────────────────────
-Nombre:      {nombre sugerido}
-Cliente:     {nombre si se menciona}
-Dominio:     {industria/contexto en 1 oración}
-Descripción: {qué problema resuelve en 2-3 líneas}
-─────────────────────────────────────────
-SCOPE v1
-─────────────────────────────────────────
-Problema central:
-{una sola oración que captura el dolor principal}
-Criterio de éxito:
-{condición observable que indica que el sistema funcionó}
-Incluido en v1:
-· {capacidad o funcionalidad confirmada}
-Excluido de v1:
-· {item} — {motivo} — {origen: cliente con cita / equipo / por definir}
-Actores detectados:
-· {actor} ({cantidad aproximada si se menciona})
-Preguntas críticas antes de arrancar:
 
-{pregunta} → si no se responde: {impacto}
+## Proyecto sugerido
 
-─────────────────────────────────────────
-FUNCIONALIDADES SUGERIDAS
-─────────────────────────────────────────
-Must — core del negocio:
-F-01 | {nombre} | Actor: {actor} | {qué puede hacer}
-F-02 | {nombre} | Actor: {actor} | {qué puede hacer}
-Should — agrega valor en v1:
-F-03 | {nombre} | Actor: {actor} | {qué puede hacer}
-Could — versiones futuras:
-F-04 | {nombre} | Actor: {actor} | {qué puede hacer}
-Won't v1 — fuera de alcance:
-F-05 | {nombre} | Motivo: {por qué} | "{cita si la descartó el cliente}"
-─────────────────────────────────────────
-PAIN POINTS DETECTADOS
-─────────────────────────────────────────
-PP-01 | {dolor} | "{cita textual del input}"
-PP-02 | {dolor} | "{cita textual del input}"
-─────────────────────────────────────────
-CONTEXTO DEL DOMINIO
-─────────────────────────────────────────
-Términos clave:    {lista}
-Sistemas existentes: {lista o "ninguno mencionado"}
-─────────────────────────────────────────
+- **Nombre:** {nombre sugerido}
+- **Cliente:** {nombre si se menciona}
+- **Dominio:** {industria/contexto en 1 oración}
+- **Descripción:** {qué problema resuelve en 2-3 líneas}
+
+## Scope v1
+
+**Problema central:** {una sola oración que captura el dolor principal}
+
+**Criterio de éxito:** {condición observable que indica que el sistema funcionó}
+
+**Incluido en v1:**
+- {capacidad o funcionalidad confirmada}
+
+**Excluido de v1:**
+- {item} — {motivo} — {origen: cliente con cita / equipo / por definir}
+
+**Actores detectados:**
+- {actor} ({cantidad aproximada si se menciona})
+
+**Preguntas críticas antes de arrancar:**
+
+- **P-01** {pregunta} → si no se responde: {impacto}
+
+## Funcionalidades sugeridas
+
+**Must — core del negocio:**
+- **F-01** {nombre} — Actor: {actor} — {qué puede hacer}
+- **F-02** {nombre} — Actor: {actor} — {qué puede hacer}
+
+**Should — agrega valor en v1:**
+- **F-03** {nombre} — Actor: {actor} — {qué puede hacer}
+
+**Could — versiones futuras:**
+- **F-04** {nombre} — Actor: {actor} — {qué puede hacer}
+
+**Won't v1 — fuera de alcance:**
+- **F-05** {nombre} — Motivo: {por qué} — "{cita si la descartó el cliente}"
+
+## Pain points detectados
+
+- **PP-01** {dolor} — "{cita textual del input}"
+- **PP-02** {dolor} — "{cita textual del input}"
+
+## Contexto del dominio
+
+- **Términos clave:** {lista}
+- **Sistemas existentes:** {lista o "ninguno mencionado"}
+
 ¿Confirmás esta estructura o querés ajustar algo?
 
 ### 9. FASE VALIDA — señal explícita requerida
@@ -237,6 +245,7 @@ Preguntas críticas: {lista}."
 
 | Versión | Fecha | Autor | Cambios |
 |---------|-------|-------|---------|
+| 1.1 | 2026-06-11 | Analisis IA | Simplificar formato de output: reemplazar ─── y pipes por Markdown estándar |
 | 1.0 | 2026-06-10 | Analisis IA | Versión inicial — basada en inception-loop suggest-skill adaptada al formato DDA |
 
 ---

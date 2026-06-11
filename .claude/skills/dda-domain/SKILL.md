@@ -32,12 +32,11 @@ Operás de dos formas:
 
 ### 1. Fuentes de conocimiento — orden de prioridad
 
-ENGRAM.md              → decisiones, términos, correcciones del proyecto
-PRDs aprobados         → reglas de negocio y flujos confirmados
-Briefs aprobados       → pain points y features confirmados
-HUs aprobadas          → criterios de aceptación confirmados
-dda-config.yaml        → paths y configuración del proyecto
-
+- **ENGRAM.md** → decisiones, términos, correcciones del proyecto
+- **PRDs aprobados** → reglas de negocio y flujos confirmados
+- **Briefs aprobados** → pain points y features confirmados
+- **HUs aprobadas** → criterios de aceptación confirmados
+- **dda-config.yaml** → paths y configuración del proyecto
 
 Leer siempre en este orden. Una fuente de mayor prioridad
 prevalece sobre una de menor prioridad si hay conflicto.
@@ -56,12 +55,12 @@ BIEN: "Según PRD-Expediente-v1.0.md (sección 2 — Roles):
        el liquidador puede cerrar expedientes en estado Resuelto."
 
 ### 4. Si no está en las fuentes — decirlo explícitamente
+
 No encontré información sobre {tema} en los artefactos aprobados.
 Opciones:
-
-Agregarlo como duda abierta en el próximo Brief
-Marcarlo como [POR DEFINIR] en el PRD
-Consultarlo con el cliente antes de continuar
+- Agregarlo como duda abierta en el próximo Brief
+- Marcarlo como [POR DEFINIR] en el PRD
+- Consultarlo con el cliente antes de continuar
 
 
 ### 5. Nunca deducir más allá de lo que está escrito
@@ -75,46 +74,52 @@ Si algo está parcialmente definido → citar lo que hay y marcar el gap.
 
 Cuando el orquestador lanza este sub-agente antes de dda-brief,
 ejecutar este chequeo y reportar al orquestador:
-CHEQUEO DE DOMINIO — {modulo}
 
-ENTIDADES
+## Chequeo de dominio — {modulo}
+
+### Entidades
 ¿Las entidades que este módulo va a crear ya existen?
-→ Buscar en PRDs aprobados y ENGRAM.md sección "Términos del dominio"
-✓ {entidad} — nueva, no existe en módulos anteriores
-⚠️ {entidad} — ya definida en {PRD/módulo}. Usar ese nombre exacto.
-✗ {entidad} — contradice la definición en {fuente}. Resolver antes de continuar.
-ACTORES Y PERMISOS
-¿Los actores mencionados en los inputs tienen permisos
-definidos en módulos anteriores?
-✓ {actor} — consistente con {fuente}
-⚠️ {actor} — definido diferente en {módulo}. Revisar.
-REGLAS DE NEGOCIO
-¿Hay reglas en módulos anteriores que apliquen a este módulo?
-✓ Sin conflictos detectados
-⚠️ RN-{N} de {módulo} podría aplicar aquí — confirmar con el usuario
-TÉRMINOS DEL DOMINIO
-¿Hay términos en el ENGRAM que deban usarse en este módulo?
-→ Lista de términos relevantes con sus definiciones
+Buscar en PRDs aprobados y ENGRAM.md sección "Términos del dominio".
 
-RESULTADO:
-✓ Sin conflictos — continuar con dda-brief
-⚠️ {N} advertencias — mostrar al usuario antes de continuar
-✗ {N} conflictos bloqueantes — resolver antes de generar
+- ✓ {entidad} — nueva, no existe en módulos anteriores
+- ⚠️ {entidad} — ya definida en {PRD/módulo}. Usar ese nombre exacto.
+- ✗ {entidad} — contradice la definición en {fuente}. Resolver antes de continuar.
+
+### Actores y permisos
+¿Los actores mencionados en los inputs tienen permisos definidos en módulos anteriores?
+
+- ✓ {actor} — consistente con {fuente}
+- ⚠️ {actor} — definido diferente en {módulo}. Revisar.
+
+### Reglas de negocio
+¿Hay reglas en módulos anteriores que apliquen a este módulo?
+
+- ✓ Sin conflictos detectados
+- ⚠️ RN-{N} de {módulo} podría aplicar aquí — confirmar con el usuario
+
+### Términos del dominio
+¿Hay términos en el ENGRAM que deban usarse en este módulo?
+Lista de términos relevantes con sus definiciones.
+
+**Resultado:**
+- ✓ Sin conflictos — continuar con dda-brief
+- ⚠️ {N} advertencias — mostrar al usuario antes de continuar
+- ✗ {N} conflictos bloqueantes — resolver antes de generar
 
 ---
 
 ## Modo consulta explícita
 
 Cuando el usuario ejecuta /dda-domain {pregunta}:
-Consulta: {pregunta del usuario}
-Respuesta:
-{respuesta basada exclusivamente en los artefactos aprobados}
-Fuentes consultadas:
 
-{artefacto}: {sección o referencia específica}
+**Consulta:** {pregunta del usuario}
 
-{Si hay gaps}: No encontré información sobre {aspecto}
-en los documentos aprobados.
+**Respuesta:** {respuesta basada exclusivamente en los artefactos aprobados}
+
+**Fuentes consultadas:**
+- {artefacto}: {sección o referencia específica}
+
+*Si hay gaps:* No encontré información sobre {aspecto} en los documentos aprobados.
 
 ---
 
