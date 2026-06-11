@@ -40,6 +40,8 @@ Inputs → Brief → [dda-review] → PRD → [dda-review] → HU → [dda-revie
 [Opcional]                     /dda-diagrams  → BPMN, flujo, secuencia, UML
 [Opcional]   Proto (input) → proto-polish → proto-review
                                      ↓
+[Opcional]                     /dda-qa-review → revisión estática HUs vs PRD
+                                               CSV para Google Sheets
 [Opcional]                     /dda-doc    → documento consolidado legible
                                /dda-export → ZIP SDD listo para desarrollo
 ```
@@ -98,6 +100,12 @@ Antes de arrancar, editar `dda-config.yaml` en la raíz con:
 |---------|----------|
 | `/dda-doc {modulo}` | Documento Markdown consolidado y legible del módulo |
 | `/dda-export {modulo}` | Export SDD completo listo para el pipeline de desarrollo |
+
+### Calidad (nuevo)
+
+| Comando | Qué hace |
+|---------|----------|
+| `/dda-qa-review {modulo}` | Revisión estática de HUs contra PRD — detecta ambigüedades, omisiones, contradicciones y problemas de trazabilidad |
 
 ### Dominio (nuevo — interno)
 
@@ -173,5 +181,6 @@ que ya están documentadas en el ENGRAM o en artefactos aprobados.
 
 | Versión | Fecha | Autor | Cambios |
 |---------|-------|-------|---------|
+| 1.2 | 2026-06-10 | Analisis IA | Skill nueva: dda-qa-review — revisión estática QA de HUs contra PRD |
 | 1.1 | 2026-06-10 | Analisis IA | Skills nuevas: suggest, from-meeting, discovery, domain, artifacts, diagrams, doc, export. Carpetas nuevas: 7-discovery, 8-diagrams, 9-artifacts, 10-export. Sección ENGRAM. |
 | 1.0 | — | Rox | Versión inicial DDA |
