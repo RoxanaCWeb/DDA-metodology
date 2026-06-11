@@ -39,6 +39,15 @@ log-modulos.md     # Estado de todos los módulos
 
 ## Cómo empezar
 
+### 0. Opcional — proyecto con repo existente
+
+Si el cliente ya tiene código, podés pre-poblar el ENGRAM antes de arrancar:
+/dda-learn-from-repo {path-al-repo}
+
+El sistema lee el esquema, modelos, servicios y tests, extrae entidades,
+reglas de negocio y actores, y los escribe en `ENGRAM.md`.
+Los módulos nuevos serán consistentes con lo ya construido desde el primer Brief.
+
 ### 1. Configurar el proyecto
 
 Editá `dda-config.yaml` en la raíz:
@@ -70,6 +79,8 @@ Colocá los inputs del cliente en `1-inputs/` y ejecutá:
 ---
 
 ## Flujo completo
+[Opcional] /dda-learn-from-repo → lee repo existente, puebla ENGRAM.md
+                                  ↓
 [Opcional] /dda-suggest        → analiza texto crudo, propone scope
                                  y funcionalidades priorizadas
                                  ↓
@@ -150,6 +161,12 @@ Colocá los inputs del cliente en `1-inputs/` y ejecutá:
 | Comando | Qué hace |
 |---------|----------|
 | `/dda-domain {pregunta}` | Consulta el subagente de dominio sobre entidades y reglas |
+
+### Contexto de repo (opcional)
+
+| Comando | Qué hace |
+|---------|----------|
+| `/dda-learn-from-repo {path}` | Lee un repo existente y puebla ENGRAM.md con entidades, reglas, actores y decisiones técnicas |
 
 ---
 
@@ -283,5 +300,6 @@ Al iniciar cada sesión Claude Code lee automáticamente:
 
 | Versión | Fecha | Autor | Cambios |
 |---------|-------|-------|---------|
+| 1.2 | 2026-06-11 | Analisis IA | Skill nueva: dda-learn-from-repo — aprende del repo existente y puebla ENGRAM.md. Skill nueva: dda-qa-review — revisión estática QA. |
 | 1.1 | 2026-06-10 | Analisis IA | Skills nuevas: suggest, discovery, domain, artifacts, diagrams, doc, export. Carpetas 7-10. ENGRAM.md y log-modulos.md. Mejoras en dda-prd y dda-hu. |
 | 1.0 | — | Rox | Versión inicial DDA |

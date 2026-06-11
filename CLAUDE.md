@@ -30,6 +30,8 @@ log-modulos.md     # Estado de todos los módulos
 ## Flujo de trabajo
 
 ```
+[Opcional] Repo existente → /dda-learn-from-repo → ENGRAM.md pre-poblado
+                                     ↓
 [Opcional] Texto crudo del cliente → /dda-suggest → scope + funcionalidades
                                      ↓
 [Opcional]                          /dda-discovery → brief ejecutivo + canvas
@@ -113,6 +115,12 @@ Antes de arrancar, editar `dda-config.yaml` en la raíz con:
 |---------|----------|
 | `/dda-domain {pregunta}` | Consulta el subagente de dominio sobre entidades y reglas del proyecto |
 
+### Contexto de repo (nuevo — opcional)
+
+| Comando | Qué hace |
+|---------|----------|
+| `/dda-learn-from-repo {path}` | Lee un repo existente y puebla ENGRAM.md con entidades, reglas, actores y decisiones técnicas |
+
 ## Estándar de documentos
 
 ### Briefs
@@ -181,6 +189,7 @@ que ya están documentadas en el ENGRAM o en artefactos aprobados.
 
 | Versión | Fecha | Autor | Cambios |
 |---------|-------|-------|---------|
+| 1.3 | 2026-06-11 | Analisis IA | Skill nueva: dda-learn-from-repo — aprende del repo existente y puebla ENGRAM.md |
 | 1.2 | 2026-06-10 | Analisis IA | Skill nueva: dda-qa-review — revisión estática QA de HUs contra PRD |
 | 1.1 | 2026-06-10 | Analisis IA | Skills nuevas: suggest, from-meeting, discovery, domain, artifacts, diagrams, doc, export. Carpetas nuevas: 7-discovery, 8-diagrams, 9-artifacts, 10-export. Sección ENGRAM. |
 | 1.0 | — | Rox | Versión inicial DDA |
