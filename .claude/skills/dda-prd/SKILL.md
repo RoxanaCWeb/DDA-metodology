@@ -91,6 +91,54 @@ También va en la sección "Definiciones Pendientes".
 El nombre del archivo incluye la versión según el patrón en dda-config.yaml.
 Primera versión: `v1.0`. Si el usuario pide iterar sobre un PRD existente: incrementar minor (`v1.1`, `v1.2`).
 
+### 10. Scope con tabla de exclusiones
+
+La sección de Alcance del PRD SIEMPRE incluye una tabla
+de exclusiones. Cada item excluido tiene motivo y origen.
+
+| Item excluido | Motivo | Origen |
+|---------------|--------|--------|
+| {feature} | {por qué queda fuera} | Cliente — "{cita textual}" |
+| {feature} | {por qué queda fuera} | Equipo — {decisión} |
+| {feature} | {por qué queda fuera} | [POR DEFINIR] — no se discutió |
+
+Reglas:
+- Cliente descartó explícitamente → cita textual obligatoria
+- Decisión del equipo → documentar el razonamiento
+- No se discutió → marcar como [POR DEFINIR] con impacto
+
+Esta tabla es lo que el sub-agente dda-hu va a leer para
+construir la sección "Lo que NO cubre" de cada HU.
+
+### 11. Definiciones pendientes con impacto en HUs
+
+La sección de Definiciones Pendientes SIEMPRE es una tabla,
+no una lista libre.
+
+| # | Definición pendiente | HUs afectadas | Impacto si no se resuelve |
+|---|---------------------|---------------|--------------------------|
+| PD-01 | {descripción} | HU-XX, HU-XY | {qué no se puede diseñar} |
+
+Al final de la tabla agregar una nota con los bloqueantes:
+> ⚠️ PD-01 y PD-02 son bloqueantes — las HUs afectadas
+> tendrán status: blocked hasta que se resuelvan.
+
+Esta tabla es la que el sub-agente dda-hu lee para marcar
+automáticamente las HUs como blocked.
+
+### 12. Capacidades afectadas con riesgo de migración
+
+Cuando el módulo toca entidades de módulos ya aprobados,
+la sección de Capacidades Afectadas incluye tabla de riesgo:
+
+| Módulo / Entidad | Qué cambia | Módulo origen | Riesgo |
+|-----------------|-----------|---------------|--------|
+| {entidad} | {cambio} | {módulo} | ALTER TABLE / sin riesgo |
+
+Si no hay módulos anteriores → omitir la tabla.
+Si hay riesgo de ALTER TABLE → marcarlo explícitamente
+para que el dev lo sepa antes de arrancar.
+
 ### 9. Frontmatter según dda-config.yaml
 
 Usar exactamente los campos de `artifacts.prd.frontmatter_required`.
@@ -147,7 +195,9 @@ Secciones obligatorias:
 1. Visión General
    1.1 Problema
    1.2 Objetivo
-   1.3 Alcance (qué entra en esta versión / qué queda fuera)
+   1.3 Alcance
+       Incluido v1: lista confirmada
+       Excluido v1: tabla (item | motivo | origen)
    1.4 Supuestos
    1.5 Criterios de Éxito
 
@@ -155,13 +205,14 @@ Secciones obligatorias:
    (tabla: rol, descripción, permisos en este módulo)
 
 3. Capacidades Afectadas
-   (módulos o entidades existentes que este cambio toca)
+   Nuevas capacidades: lista
+   Capacidades modificadas: tabla (módulo | qué cambia | origen | riesgo)
 
 4. Flujos del Sistema
    (flujos principales con pasos numerados)
 
 5. Definiciones Pendientes
-   (todo lo que quedó como [POR DEFINIR])
+   (tabla: # | definición | HUs afectadas | impacto)
 
 Sugerencias de Historias de Usuario
    (solo títulos, agrupados por área funcional)
@@ -185,7 +236,7 @@ Al final del PRD, sección de sugerencias:
 
 ### {Área funcional}
 - **HU-XX:** {Título de HU en una línea}
-- **HU-XX:** {Título} ⚠️ Depende de: {Definición pendiente}
+- **HU-XX:** {Título} ⚠️ Bloqueada por: PD-{N}
 ```
 
 Son títulos únicamente. Los criterios de aceptación los genera el sub-agente `dda-hu`.
@@ -202,9 +253,18 @@ mem_save(
   topic_key: "dda/{modulo}/prd",
   type: "decision",
   project: "{project}",
-  content: "PRD generado: {path del archivo}. Versión: {N.M}. Alcance: {resumen 1 línea}. [POR DEFINIR]: {lista}."
+  content: "PRD generado: {path del archivo}. Versión: {N.M}. Alcance: {resumen 1 línea}. Excluido v1: {lista}. Definiciones pendientes: {lista con HUs afectadas}. Capacidades afectadas: {lista}."
 )
 ```
+
+---
+
+## Changelog
+
+| Versión | Fecha | Autor | Cambios |
+|---------|-------|-------|---------|
+| 1.1 | 2026-06-10 | Analisis IA | CP10: scope con tabla de exclusiones y origen. CP11: definiciones pendientes como tabla con HUs afectadas. CP12: capacidades afectadas con riesgo de migración. |
+| 1.0 | — | Rox | Versión inicial |
 
 ---
 
