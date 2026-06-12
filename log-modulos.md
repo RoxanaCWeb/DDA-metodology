@@ -5,10 +5,23 @@ Se actualiza automáticamente con cada transición de fase.
 
 | Módulo | Suggest | Brief | Discovery | PRD | HU | Proto | Estado | Última actualización |
 |--------|---------|-------|-----------|-----|----|-------|--------|---------------------|
-| — | — | — | — | — | — | — | Sin módulos iniciados | — |
+| pram | ✅ aprobado | ✅ aprobado | — | ✅ aprobado | 🔄 draft (15 HUs) | — | HUs generadas — export listo | 2026-06-12 |
+
+---
+
+## Módulos descartados
+
+| Módulo | Motivo | Fecha |
+|--------|--------|-------|
+| roam (existente) | Reemplazado por módulo nuevo desde cero | 2026-06-11 |
+| pese | Fuera de scope v1 — se incorpora en versión futura | 2026-06-11 |
 
 ---
 
 ## Historial de transiciones
 
-<!-- Se registra automáticamente cada vez que un artefacto cambia de estado -->
+- 2026-06-11 — pram — suggest aprobado por el cliente
+- 2026-06-11 — pram — brief-pram-001.md generado y aprobado
+- 2026-06-11 — pram — PRD-Pram-v1.0.md generado (draft)
+- 2026-06-12 — pram — 15 HUs generadas en draft (5-hu/PRAM/PRAM-v1.0/)
+- 2026-06-12 — pram — Export SDD generado en 10-export/pram-2026-06-12/

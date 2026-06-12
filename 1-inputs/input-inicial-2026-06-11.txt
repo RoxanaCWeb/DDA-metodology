@@ -1,0 +1,26 @@
+Input inicial del cliente — 2026-06-11
+Proyecto: Gestión de Programas Preventivos (SIMP)
+
+---
+
+TEXTO ORIGINAL:
+
+El cliente solicita que en el proyecto SIMP ya en curso (Sistema Integral de Medicina Preventiva) Reformulemos un modulo existente llamado ROAM, para atender los diferentes tipos de programas preventivos definidos por la SRT. Arrancando por los programas PESE y PRAM de los cuales ya algo hay construido para PESE y PRAM sería un flujo nuevo. Ambos planes deben tener en cuenta, en su proceso de atencion, la resolucion mas reciente definida por la SRT. El cliente espera poder realizar todas las gestiones pertinentes al proceso dependiendo el tipo de programa. El punto de partida es otro sistema llamado SAS del cual recuperamos todos los siniestros que fueran marcados como PESE o Fatal con el fin de seguir con el programa definido correspondiente. En la carpeta inputs tenes el archivo con la resolucion.
+
+---
+
+CLARIFICACIONES DEL CLIENTE:
+
+- Scope final: módulo nuevo desde cero. ROAM existente y PESE descartados. Solo PRAM en v1, con arquitectura escalable a otros programas.
+- Integración SAS: ya resuelta. El módulo identifica siniestros con causa "Muerte" para activar el PRAM.
+- Actores: BO (Backoffice) gestiona el ciclo completo. Preventor accede a su ventanilla para ver visitas asignadas y cargar resultados.
+- Causa "Fatal" en SAS = causa "Muerte" = accidente mortal del PRAM (Res. 1392/2005).
+- Notificaciones a SRT: se generan como reportes PDF (no integración directa).
+- Nombre del módulo: "Gestión de Programas Preventivos".
+
+---
+
+NORMATIVA APLICABLE:
+
+Ver: 1-inputs/Resolución 1392  2005.txt
+Resolución SRT 1392/2005 — modifica Res. 1721/2004 — PRAM

@@ -1,7 +1,7 @@
 # dda-config.yaml — Configuración del flujo Discovery-Driven Analysis
 # Colocar en la raíz del repo. Los paths son relativos a la raíz del repo.
 
-project: {nombre-del-proyecto}
+project: Gestión de Programas Preventivos
 language: es   # Idioma de los artefactos generados
 
 artifacts:
