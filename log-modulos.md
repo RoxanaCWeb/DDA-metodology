@@ -5,10 +5,39 @@ Se actualiza automáticamente con cada transición de fase.
 
 | Módulo | Suggest | Brief | Discovery | PRD | HU | Proto | Estado | Última actualización |
 |--------|---------|-------|-----------|-----|----|-------|--------|---------------------|
-| — | — | — | — | — | — | — | Sin módulos iniciados | — |
+| PRAM | ✓ | — | — | — | — | — | suggest aprobado | 2026-06-17 |
+
+---
+
+## PRAM — Gestión de Programas Preventivos (v1)
+
+**Épica:** Gestión de Programas Preventivos — módulo PRAM
+**Origen:** Reformulación de ROAM. Módulo nuevo desde cero.
+**Normativa:** Resolución SRT 1392/2005
+
+### Funcionalidades confirmadas
+
+| ID | Nombre | Prioridad | Actor | Estado |
+|----|--------|-----------|-------|--------|
+| F-01 | Activación PRAM desde SAS | must | Sistema / BO | pendiente |
+| F-02 | Gestión del ciclo PRAM (BO) | must | BO | pendiente |
+| F-03 | Formulario de investigación SRT | must | BO / Preventor | pendiente |
+| F-04 | Gestión de visitas PRAM | must | BO / Preventor | pendiente |
+| F-05 | Ventanilla del preventor | must | Preventor | pendiente |
+| F-06 | Gestión documental por siniestro | should | BO / Preventor | pendiente |
+| F-07 | Vista BO de completitud | should | BO | pendiente |
+| F-08 | Establecimientos similares | must | BO | pendiente |
+| F-09 | Indicadores y métricas | could | BO / Coordinador | pendiente |
+| F-10 | Alertas de vencimiento | could | BO / Preventor | pendiente |
+| F-11 | Generación TXT para SRT | could | BO | pendiente |
+| F-12 | Integración directa con SRT | wont_v1 | — | descartado |
+| F-13 | Asignación automática de preventores | wont_v1 | — | descartado |
+| F-14 | PESE | wont_v1 | — | descartado |
 
 ---
 
 ## Historial de transiciones
 
-<!-- Se registra automáticamente cada vez que un artefacto cambia de estado -->
+| Fecha | Módulo | Transición | Notas |
+|-------|--------|-----------|-------|
+| 2026-06-17 | PRAM | — → suggest aprobado | 14 funcionalidades definidas. Must: F-01 a F-05, F-08. Should: F-06, F-07. Could: F-09 a F-11. Won't v1: F-12 a F-14. |

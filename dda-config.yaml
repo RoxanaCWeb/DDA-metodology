@@ -1,7 +1,7 @@
 # dda-config.yaml — Configuración del flujo Discovery-Driven Analysis
 # Colocar en la raíz del repo. Los paths son relativos a la raíz del repo.
 
-project: {nombre-del-proyecto}
+project: SIMP-PRAM
 language: es   # Idioma de los artefactos generados
 
 artifacts:
