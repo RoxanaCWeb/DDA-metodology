@@ -2,7 +2,7 @@
 id: disc-pram-001
 type: brief
 modulo: pram
-version: 1.1
+version: 1.2
 status: aprobado
 date: 2026-06-17
 origin: normativa-srt-1392-2005, pedido-cliente-2026-06-11, reunion-cliente-2026-06-16, sistema-actual-roam, guia-cliente-plazos-docs-2026-06-17
@@ -103,15 +103,15 @@ Exclusiones del PRAM (no activan el programa):
 | Feature | Prioridad | Vinculada a | Notas |
 |---------|-----------|-------------|-------|
 | F-01: Activación PRAM desde SAS | must | PP-01 | Sync cada 4 horas. Detecta siniestros nuevos con patología trazadora "Muerte" y siniestros existentes que cambiaron a "Muerte". Fecha de ocurrencia = punto 0 de todos los plazos. Excluye in itinere y robo/asalto con armas. |
-| F-02: Gestión del ciclo PRAM (BO) | must | PP-01, PP-03 | Estados: activado → en investigación → medidas → seguimientos → egreso |
-| F-03: Formulario de investigación SRT | must | PP-02 | 12 secciones. Habilitar y completar sección 10. Medidas correctivas: campo no obligatorio + campo de observaciones libre |
-| F-04: Gestión de visitas PRAM | must | PP-01, PP-05 | 6 tipos predefinidos con fechas calculadas automáticamente desde fecha del accidente |
+| F-02: Gestión del ciclo PRAM (BO) | must | PP-01, PP-03 | Estados: activado → en investigación → medidas → seguimientos → egreso. Egreso anticipado (tareas temporales/estacionales/obras): estado adicional que requiere auditoría final previa cargada como prerequisito. |
+| F-03: Formulario de investigación SRT | must | PP-02 | 12 secciones. Habilitar y completar sección 10. Medidas correctivas: campo no obligatorio + campo de observaciones libre. Sección 12 (responsables): si falta la firma del representante de trabajadores en la primera verificación, el sistema genera alerta al BO y reporte a SRT dentro de los 5 días hábiles. |
+| F-04: Gestión de visitas PRAM | must | PP-01, PP-05 | 6 tipos predefinidos con fechas calculadas automáticamente desde fecha del accidente. El tipo "Seguimiento 6 meses" genera una visita para el establecimiento principal más una por cada establecimiento similar registrado en F-08 (acoplamiento F-04 ↔ F-08). |
 | F-05: Ventanilla del preventor | must | PP-01 | Ver visitas asignadas + cargar resultados + subir PDFs |
 | F-06: Gestión documental por siniestro | should | PP-03 | Subida de PDFs clasificados por tipo. Control de documentos faltantes |
 | F-07: Vista BO de completitud | should | PP-03 | Semáforo global por siniestro. Devolver visita al preventor para completar |
 | F-08: Establecimientos similares | must | PP-04 | Declaración jurada + replicar y verificar medidas en establecimientos con condiciones similares |
 | F-09: Indicadores y métricas | could | PP-05 | Cumplimiento de plazos normativos, visitas realizadas vs requeridas, tiempo de carga |
-| F-10: Alertas de vencimiento | could | PP-05 | Notificaciones proactivas al BO y preventor por vencimientos próximos |
+| F-10: Alertas de vencimiento | should | PP-05 | Notificaciones proactivas al BO y preventor por vencimientos próximos. Sin esta feature, PP-05 queda sin resolver en v1. |
 | F-11: Generación TXT para SRT | wont_v1 | — | Formato específico para PRAM no definido; dudas pendientes con Horizonte |
 
 **Tipos de visita predefinidos para F-04:**
@@ -165,7 +165,7 @@ Exclusiones del PRAM (no activan el programa):
 
 | # | Pregunta | Impacto si no se responde |
 |---|----------|--------------------------|
-| — | Sin dudas abiertas. | — |
+| D-03 | ¿Los 7 días de la visita de verificación de localizaciones similares son hábiles o corridos? | Sin esto: el cálculo de fecha límite en F-04 para este tipo de visita puede ser incorrecto. |
 
 ---
 
