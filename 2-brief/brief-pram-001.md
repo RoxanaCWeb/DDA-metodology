@@ -157,7 +157,7 @@ Exclusiones del PRAM (no activan el programa):
 - [x] Exclusiones del PRAM: accidentes in itinere y por robo/asalto con armas NO activan el programa. (06-guia-cliente-plazos-docs.md)
 - [x] Verificación en localizaciones similares es visita separada con plazo propio (7 días de vencido el plazo acordado). Agrega el 6° tipo de visita. (06-guia-cliente-plazos-docs.md)
 - [x] D-01 resuelta: listado de documentos completo disponible en tabla de sección 4. (06-guia-cliente-plazos-docs.md)
-- [ ] Plazos estándar para medidas correctivas: el cliente fija plazo acordado con el empleador. No se confirmaron valores estándar. (D-02 — pendiente Guido)
+- [x] D-02 resuelta por diseño: el campo "fecha de ejecución" de medidas correctivas ofrece selector de plazos estándar (30 / 60 / 90 días desde la fecha del accidente) que precalcula y precarga la fecha. El usuario puede modificarla libremente desde un datepicker si el plazo acordado con el empleador difiere de los estándares.
 
 ---
 
@@ -165,7 +165,7 @@ Exclusiones del PRAM (no activan el programa):
 
 | # | Pregunta | Impacto si no se responde |
 |---|----------|--------------------------|
-| D-02 | ¿Hay plazos estándar para medidas correctivas (ej. 30/60/90 días) o siempre es acordado caso a caso con el empleador? (Guido confirma) | Sin esto: no se puede definir si el sistema debe ofrecer valores sugeridos en F-03 y F-04 |
+| — | Sin dudas abiertas. | — |
 
 ---
 
