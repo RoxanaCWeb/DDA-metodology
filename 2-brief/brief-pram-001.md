@@ -2,10 +2,10 @@
 id: disc-pram-001
 type: brief
 modulo: pram
-version: 1.0
+version: 1.1
 status: draft
 date: 2026-06-17
-origin: normativa-srt-1392-2005, pedido-cliente-2026-06-11, reunion-cliente-2026-06-16, sistema-actual-roam
+origin: normativa-srt-1392-2005, pedido-cliente-2026-06-11, reunion-cliente-2026-06-16, sistema-actual-roam, guia-cliente-plazos-docs-2026-06-17
 ---
 
 # Brief: PRAM — Gestión del Programa para la Reducción de Accidentes Mortales
@@ -37,6 +37,10 @@ siniestros que califican como PRAM (patología trazadora = "Muerte"). Este mismo
 proceso detecta si un siniestro existente cambió su patología trazadora a "Muerte"
 para activar el PRAM sobre él.
 
+Exclusiones del PRAM (no activan el programa):
+- Accidentes in itinere
+- Accidentes resultantes de robos o asaltos con armas
+
 ---
 
 ## 2. Actores
@@ -62,7 +66,7 @@ para activar el PRAM sobre él.
 - Actor: BO
 - Reformulación: No puedo gestionar el programa PRAM dentro del sistema. Los plazos normativos no se calculan automáticamente, por lo que debo controlarlos manualmente con herramientas externas.
 - Impacto: Riesgo de vencimiento de plazos normativos sin alerta. Sin trazabilidad auditada del proceso.
-- Frecuencia / escala: Afecta cada siniestro mortal que ingresa al PRAM. Proceso recurrente con plazos críticos (20 días investigación, 6 y 12 meses seguimientos).
+- Frecuencia / escala: Afecta cada siniestro mortal que ingresa al PRAM. Proceso recurrente con plazos críticos (72hs investigación CABA/GBA, 7 días resto del país, 6 y 12 meses seguimientos).
 
 **PP-02: La sección 10 (Seguimiento de medidas) está deshabilitada — el corazón del PRAM no funciona**
 - Frase original: "Sección 10 (Seguimiento de la implementación) — DESHABILITADA (no disponible en UI actual — crítica para PRAM)" (05-sistema-actual-roam.md)
@@ -89,7 +93,7 @@ para activar el PRAM sobre él.
 - Frase original: "El sistema debe aportar trazabilidad para demostrar cumplimiento en auditorías. Exigencia de auditabilidad: presencia de documentos y cumplimiento de fechas de seguimiento." (04-reunion-2026-06-16.md)
 - Actor: BO / Preventor
 - Reformulación: No recibo alertas cuando un plazo normativo está próximo a vencer.
-- Impacto: Riesgo de incumplimiento en las notificaciones a SRT (72 hs de incumplimiento, 5 días de ausencia de firma).
+- Impacto: Riesgo de incumplimiento en las notificaciones a SRT (24 horas de incumplimiento, 5 días hábiles de ausencia de firma).
 - Frecuencia / escala: Afecta todos los siniestros PRAM activos simultáneamente.
 
 ---
@@ -98,10 +102,10 @@ para activar el PRAM sobre él.
 
 | Feature | Prioridad | Vinculada a | Notas |
 |---------|-----------|-------------|-------|
-| F-01: Activación PRAM desde SAS | must | PP-01 | Sync cada 4 horas. Detecta siniestros nuevos con patología trazadora "Muerte" y siniestros existentes que cambiaron a "Muerte". Fecha de ocurrencia = punto 0 de todos los plazos. |
+| F-01: Activación PRAM desde SAS | must | PP-01 | Sync cada 4 horas. Detecta siniestros nuevos con patología trazadora "Muerte" y siniestros existentes que cambiaron a "Muerte". Fecha de ocurrencia = punto 0 de todos los plazos. Excluye in itinere y robo/asalto con armas. |
 | F-02: Gestión del ciclo PRAM (BO) | must | PP-01, PP-03 | Estados: activado → en investigación → medidas → seguimientos → egreso |
 | F-03: Formulario de investigación SRT | must | PP-02 | 12 secciones. Habilitar y completar sección 10. Medidas correctivas: campo no obligatorio + campo de observaciones libre |
-| F-04: Gestión de visitas PRAM | must | PP-01, PP-05 | 5 tipos predefinidos con fechas calculadas automáticamente desde fecha del accidente |
+| F-04: Gestión de visitas PRAM | must | PP-01, PP-05 | 6 tipos predefinidos con fechas calculadas automáticamente desde fecha del accidente |
 | F-05: Ventanilla del preventor | must | PP-01 | Ver visitas asignadas + cargar resultados + subir PDFs |
 | F-06: Gestión documental por siniestro | should | PP-03 | Subida de PDFs clasificados por tipo. Control de documentos faltantes |
 | F-07: Vista BO de completitud | should | PP-03 | Semáforo global por siniestro. Devolver visita al preventor para completar |
@@ -113,21 +117,27 @@ para activar el PRAM sobre él.
 **Tipos de visita predefinidos para F-04:**
 1. Primera visita-investigación
 2. Visitas adicionales de investigación
-3. Verificación post-medidas (dentro de 3 días de vencido el plazo de medidas)
-4. Seguimiento 6 meses (±15 días desde fecha del accidente)
-5. Seguimiento 12 meses / visita final (±15 días desde fecha del accidente)
+3. Verificación post-medidas (3 días hábiles de vencido el plazo acordado)
+4. Verificación localizaciones similares (7 días de vencido el plazo acordado) ← visita separada
+5. Seguimiento 6 meses (±15 días desde fecha del accidente)
+6. Seguimiento 12 meses / visita final (±15 días desde fecha del accidente)
 
-**Documentos requeridos por siniestro (provisorio — Guido envía listado definitivo):**
+**Documentos requeridos por siniestro:**
 
 | Documento | Aplica a | Firmante |
 |-----------|----------|---------|
-| Formulario de investigación | Todos | — |
+| Informe de Investigación (Árbol de Causas) | Todos | — |
+| Evaluación de riesgos del puesto/sector | Solo PRAM | — |
+| Medidas de control y fechas límite | Todos | — |
 | Acta de suscripción / constancia de visita | Todos | Representante de trabajadores |
-| Árbol de causas | Todos | — |
 | Fotos / anexos | Todos | — |
+| Relevamiento de localizaciones similares | Solo PRAM | — |
 | Acta de instauración de PRAM | Solo PRAM | Empleador |
 | Declaración jurada de establecimientos similares | Solo PRAM | Empleador + resp. H&S |
-| Listado de establecimientos similares | Solo PRAM | — |
+| Constancia de verificación post-medidas (3 días) | Solo PRAM | — |
+| Constancia de verificación localizaciones similares (7 días) | Solo PRAM | — |
+| Constancia de verificación 6 meses | Solo PRAM | — |
+| Constancia de verificación 12 meses / egreso | Solo PRAM | — |
 
 ---
 
@@ -142,7 +152,12 @@ para activar el PRAM sobre él.
 - [x] Registrar origen de carga (sistema vs teléfono) — métrica confirmada en reunión
 - [x] Cambio grave → mortal: el sync SAS cada 4 horas detecta si un siniestro existente cambió su patología trazadora a "Muerte". Al detectarlo activa el PRAM, recalcula los plazos desde la fecha de ocurrencia original y conserva el histórico de la investigación anterior.
 - [x] Empleador contratista (Art. 4° Res. 1392): descartado para v1. No se gestiona el ingreso automático del empresario principal al PRAM.
-- [ ] Plazos estándar 30/60/90 días para medidas correctivas — mencionados en reunión pero no confirmados (D-02)
+- [x] Plazo de investigación PRAM: 72 horas (CABA/GBA hasta 100km del km0) o 7 días (resto del país). Los 20 días corridos aplican solo a accidentes graves. Corrige inputs anteriores. (06-guia-cliente-plazos-docs.md)
+- [x] Notificación de incumplimiento: 24 horas desde la visita. Prevalece criterio del cliente sobre Res. 1392/2005 que indica 72 horas. (06-guia-cliente-plazos-docs.md)
+- [x] Exclusiones del PRAM: accidentes in itinere y por robo/asalto con armas NO activan el programa. (06-guia-cliente-plazos-docs.md)
+- [x] Verificación en localizaciones similares es visita separada con plazo propio (7 días de vencido el plazo acordado). Agrega el 6° tipo de visita. (06-guia-cliente-plazos-docs.md)
+- [x] D-01 resuelta: listado de documentos completo disponible en tabla de sección 4. (06-guia-cliente-plazos-docs.md)
+- [ ] Plazos estándar para medidas correctivas: el cliente fija plazo acordado con el empleador. No se confirmaron valores estándar. (D-02 — pendiente Guido)
 
 ---
 
@@ -150,14 +165,16 @@ para activar el PRAM sobre él.
 
 | # | Pregunta | Impacto si no se responde |
 |---|----------|--------------------------|
-| D-01 | ¿Cuál es el listado completo y definitivo de documentos requeridos por tipo de visita? (Guido lo envía) | Sin esto: la sección de carga documental y el semáforo de completitud no pueden diseñarse correctamente |
-| D-02 | ¿Los plazos estándar para medidas correctivas son 30/60/90 días? (Guido confirma) | Sin esto: no se puede implementar el cálculo de fechas de verificación en F-03 y F-04 |
+| D-02 | ¿Hay plazos estándar para medidas correctivas (ej. 30/60/90 días) o siempre es acordado caso a caso con el empleador? (Guido confirma) | Sin esto: no se puede definir si el sistema debe ofrecer valores sugeridos en F-03 y F-04 |
 
 ---
 
 ## 7. Restricciones conocidas
 
 - **Normativa:** Resolución SRT 1392/2005 (modifica Res. 1721/2004). Todos los plazos son parametrizables pero con valores por defecto normados.
+- **Exclusiones del PRAM:** accidentes in itinere y accidentes resultantes de robos o asaltos con armas no activan el programa.
+- **Plazo de investigación PRAM:** 72 horas (CABA/GBA hasta 100km del km0) o 7 días (resto del país). Parametrizable.
+- **Notificación de incumplimiento:** 24 horas desde la visita (criterio del cliente; Res. 1392/2005 indica 72 horas).
 - **Integración SAS:** solo lectura. Los datos de la denuncia llegan readonly desde SAS. No hay escritura de vuelta a SAS desde SIMP. Sync cada 4 horas.
 - **Notificaciones a SRT:** exclusivamente como reportes PDF generados por SIMP. Sin integración directa a sistemas SRT en v1.
 - **Asignación de preventores:** manual en v1. La automatización por zona geográfica es futura.
