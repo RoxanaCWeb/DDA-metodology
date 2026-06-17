@@ -3,7 +3,7 @@ id: disc-pram-001
 type: brief
 modulo: pram
 version: 1.1
-status: draft
+status: aprobado
 date: 2026-06-17
 origin: normativa-srt-1392-2005, pedido-cliente-2026-06-11, reunion-cliente-2026-06-16, sistema-actual-roam, guia-cliente-plazos-docs-2026-06-17
 ---
@@ -174,13 +174,14 @@ Exclusiones del PRAM (no activan el programa):
 - **Normativa:** Resolución SRT 1392/2005 (modifica Res. 1721/2004). Todos los plazos son parametrizables pero con valores por defecto normados.
 - **Exclusiones del PRAM:** accidentes in itinere y accidentes resultantes de robos o asaltos con armas no activan el programa.
 - **Plazo de investigación PRAM:** 72 horas (CABA/GBA hasta 100km del km0) o 7 días (resto del país). Parametrizable.
-- **Notificación de incumplimiento:** 24 horas desde la visita (criterio del cliente; Res. 1392/2005 indica 72 horas).
+- **Notificación de incumplimiento — DISCREPANCIA DOCUMENTADA:** La guía del cliente (06-guia-cliente-plazos-docs.md) indica **24 horas** desde la visita. La Res. 1392/2005 indica **72 horas**. El sistema debe parametrizar este valor con el default que confirme el cliente. El implementador debe validar cuál prevalece antes de configurar el default de producción.
 - **Integración SAS:** solo lectura. Los datos de la denuncia llegan readonly desde SAS. No hay escritura de vuelta a SAS desde SIMP. Sync cada 4 horas.
 - **Notificaciones a SRT:** exclusivamente como reportes PDF generados por SIMP. Sin integración directa a sistemas SRT en v1.
 - **Asignación de preventores:** manual en v1. La automatización por zona geográfica es futura.
 - **Documentación:** primera iteración con subida de PDFs. Los formularios nativos digitales son versiones futuras.
 - **Plazos con tolerancia:** los seguimientos de 6 y 12 meses tienen ventana de ±15 días. El sistema debe calcularlo correctamente.
 - **Firma de trabajadores:** si no firman en la primera verificación, la ART debe notificar a la SRT dentro de los 5 días. Trigger normativo que el sistema debe soportar.
+- **Permanencia mínima en PRAM:** ningún empleador puede egresar del programa antes de cumplido 1 año desde su incorporación. El egreso anticipado solo aplica para tareas temporales/estacionales/obras con auditoría final previa.
 - **Empleador contratista:** fuera de alcance en v1.
 - **Generación TXT para PRAM:** fuera de alcance en v1. Formato pendiente de definir con Horizonte.
 
