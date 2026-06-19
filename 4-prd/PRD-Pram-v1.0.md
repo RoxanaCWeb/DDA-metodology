@@ -283,6 +283,7 @@ Visita tipo 5 — Seguimiento 6 meses
 
 Visita tipo 6 — Seguimiento 12 meses / visita final
   Fecha límite: Fecha 0 + 12 meses (ventana ±15 días → fecha desde / hasta)
+  1 visita por establecimiento principal + 1 por cada establecimiento similar (idem T5)
   Regla mínima: ningún empleador puede egresar antes de cumplido 1 año
   Si medidas son permanentes: habilita el egreso; ART comunica a SRT dentro de 72hs
   Si medidas no son permanentes: reporte PDF a SRT dentro de 24hs
@@ -326,6 +327,7 @@ propios.
 ```
 1. BO accede a la vista de completitud.
 2. Ve la grilla de PRAMs con indicador semáforo:
+   - Gris: PRAM en estado "activado" — investigación no iniciada aún
    - Verde: documentos requeridos subidos y visitas del período completadas
    - Amarillo: hay documentos o visitas pendientes pero dentro de plazo
    - Rojo: vencimientos superados o alertas activas
@@ -401,20 +403,20 @@ El sistema genera alertas automáticas al BO y preventor cuando:
 
 ## 9. Documentación Requerida por Tipo de Visita
 
-| Documento | T1 | T2 | T3 | T4 | T5 | T6 |
-|-----------|:--:|:--:|:--:|:--:|:--:|:--:|
-| Informe de Investigación (Árbol de Causas) | ✓ | ✓ | — | — | — | — |
-| Evaluación de riesgos del puesto/sector | ✓ | — | — | — | — | — |
-| Medidas de control y fechas límite | ✓ | — | — | — | — | — |
-| Relevamiento de localizaciones similares | ✓ | — | — | — | — | — |
-| Acta de instauración de PRAM | ✓ | — | — | — | — | — |
-| Declaración jurada establecimientos similares | ✓ | — | — | — | — | — |
-| Acta / constancia de visita | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Fotos / anexos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Constancia verificación post-medidas | — | — | ✓ | — | — | — |
-| Constancia verificación loc. similares | — | — | — | ✓ | — | — |
-| Constancia de verificación 6 meses | — | — | — | — | ✓ | — |
-| Constancia verificación 12 meses / egreso | — | — | — | — | — | ✓ |
+| Documento | T1 | T2 | T3 | T4 | T5 | T6 | Firmante |
+|-----------|:--:|:--:|:--:|:--:|:--:|:--:|---------|
+| Informe de Investigación (Árbol de Causas) | ✓ | ✓ | — | — | — | — | — |
+| Evaluación de riesgos del puesto/sector | ✓ | — | — | — | — | — | — |
+| Medidas de control y fechas límite | ✓ | — | — | — | — | — | — |
+| Relevamiento de localizaciones similares | ✓ | — | — | — | — | — | — |
+| Acta de instauración de PRAM | ✓ | — | — | — | — | — | Empleador |
+| Declaración jurada establecimientos similares | ✓ | — | — | — | — | — | Empleador + resp. H&S |
+| Acta / constancia de visita | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Representante de trabajadores |
+| Fotos / anexos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| Constancia verificación post-medidas | — | — | ✓ | — | — | — | — |
+| Constancia verificación loc. similares | — | — | — | ✓ | — | — | — |
+| Constancia de verificación 6 meses | — | — | — | — | ✓ | — | — |
+| Constancia verificación 12 meses / egreso | — | — | — | — | — | ✓ | — |
 
 *(T1: investigación inicial, T2: adicional investigación, T3: verificación post-medidas,
 T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 meses)*
@@ -486,6 +488,9 @@ T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 me
 ### Gestión documental (F-06)
 - **HU-24:** Subida y clasificación de PDFs por tipo de documento y tipo de visita
 - **HU-25:** Control de documentos faltantes por siniestro
+
+### Grilla de PRAM activos (F-02, F-07, F-10)
+- **HU-33:** Grilla de PRAM activos con filtros por estado, columnas de fechas clave y alertas de vencimiento, y navegación al detalle del PRAM
 
 ### Vista BO de completitud (F-07)
 - **HU-26:** Semáforo de completitud por siniestro PRAM

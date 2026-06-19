@@ -43,7 +43,7 @@
 - CTX-002: Siniestro grave puede evolucionar a mortal — Si ocurre, debe activarse el PRAM, ajustarse los plazos y conservarse el histórico de la investigación anterior. El sistema no puede perder datos al cambiar de programa. — 2026-06-16
 - CTX-003: Asignación de preventores es manual — Coordinación a cargo de Cristian. La automatización por zona geográfica es futura; no incluir en v1. — 2026-06-16
 - CTX-004: Empleador contratista activa PRAM al empresario principal — Si el empleador incluido en PRAM trabaja como contratista, el empresario principal entra al PRAM de pleno derecho para esas localizaciones (Art. 4° Res. 1392/2005). Requiere confirmación de alcance en v1.
-- CTX-005: Plazos normativos clave (todos desde fecha del accidente mortal) — Investigación: hasta 20 días desde denuncia. Verificación inicial: 3 días de vencido el plazo de medidas. Seguimiento 1: 6 meses ±15 días. Seguimiento 2 / final: 12 meses ±15 días. Notificación incumplimiento a SRT: 72 hs. Egreso a SRT: 72 hs. Ausencia de firma trabajadores: 5 días.
+- CTX-005: Plazos normativos clave (todos desde fecha del accidente mortal) — Investigación: 72hs (CABA/GBA ≤100km del km0) o 7 días (resto del país). Verificación post-medidas: +3 días hábiles de vencido el plazo acordado. Verificación localizaciones similares: +7 días de vencido el plazo acordado. Seguimiento 1: 6 meses ±15 días. Seguimiento 2 / final: 12 meses ±15 días. Notificación incumplimiento a SRT: 24hs (prevalece criterio cliente; Res. 1392/2005 dice 72hs — valor parametrizable). Egreso a SRT: 72hs. Ausencia de firma trabajadores: 5 días hábiles. [Corregido 2026-06-18 — input 06 y PRD v1.0]
 
 ## Inferencias rechazadas
 

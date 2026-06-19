@@ -2,7 +2,7 @@
 id: disc-pram-001
 type: brief
 modulo: pram
-version: 1.2
+version: 1.3
 status: aprobado
 date: 2026-06-17
 origin: normativa-srt-1392-2005, pedido-cliente-2026-06-11, reunion-cliente-2026-06-16, sistema-actual-roam, guia-cliente-plazos-docs-2026-06-17
@@ -103,7 +103,7 @@ Exclusiones del PRAM (no activan el programa):
 | Feature | Prioridad | Vinculada a | Notas |
 |---------|-----------|-------------|-------|
 | F-01: Activación PRAM desde SAS | must | PP-01 | Sync cada 4 horas. Detecta siniestros nuevos con patología trazadora "Muerte" y siniestros existentes que cambiaron a "Muerte". Fecha de ocurrencia = punto 0 de todos los plazos. Excluye in itinere y robo/asalto con armas. |
-| F-02: Gestión del ciclo PRAM (BO) | must | PP-01, PP-03 | Estados: activado → en investigación → medidas → seguimientos → egreso. Egreso anticipado (tareas temporales/estacionales/obras): estado adicional que requiere auditoría final previa cargada como prerequisito. |
+| F-02: Gestión del ciclo PRAM (BO) | must | PP-01, PP-03 | Estados: activado → en investigación → en seguimiento → egreso. Las medidas correctivas son parte del estado "en investigación" (no es un estado separado). Egreso anticipado (tareas temporales/estacionales/obras): requiere auditoría final previa cargada como prerequisito [POR DEFINIR — PD-02]. |
 | F-03: Formulario de investigación SRT | must | PP-02 | 12 secciones. Habilitar y completar sección 10. Medidas correctivas: campo no obligatorio + campo de observaciones libre. Sección 12 (responsables): si falta la firma del representante de trabajadores en la primera verificación, el sistema genera alerta al BO y reporte a SRT dentro de los 5 días hábiles. |
 | F-04: Gestión de visitas PRAM | must | PP-01, PP-05 | 6 tipos predefinidos con fechas calculadas automáticamente desde fecha del accidente. El tipo "Seguimiento 6 meses" genera una visita para el establecimiento principal más una por cada establecimiento similar registrado en F-08 (acoplamiento F-04 ↔ F-08). |
 | F-05: Ventanilla del preventor | must | PP-01 | Ver visitas asignadas + cargar resultados + subir PDFs |
