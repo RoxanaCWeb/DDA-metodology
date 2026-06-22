@@ -5,11 +5,12 @@ modulo: pram
 prd-revisado: PRD-Pram-v1.0
 hus-revisadas: [HU-1.0.1, HU-1.0.2, HU-1.0.3, HU-1.0.4, HU-1.0.5, HU-1.0.6, HU-1.0.8, HU-1.0.9, HU-1.0.10, HU-1.0.11, HU-1.0.12, HU-1.0.13, HU-1.0.14, HU-1.0.16, HU-1.0.17, HU-1.0.18, HU-1.0.19, HU-1.0.20, HU-1.0.21, HU-1.0.22, HU-1.0.23, HU-1.0.24, HU-1.0.25, HU-1.0.26, HU-1.0.27, HU-1.0.28, HU-1.0.29, HU-1.0.30, HU-1.0.31, HU-1.0.32, HU-1.0.33]
 hus-bloqueadas-excluidas: [HU-1.0.7, HU-1.0.15]
-total-hallazgos: 42
+total-hallazgos: 40
 criticos: 0
-altos: 8
-medios: 24
+altos: 7
+medios: 23
 bajos: 10
+falsos-positivos: 2
 status: draft
 date: 2026-06-22
 ---
@@ -18,16 +19,16 @@ date: 2026-06-22
 
 **PRD revisado:** PRD-Pram-v1.0.md (status: draft)
 **HUs analizadas:** 31 (2 bloqueadas excluidas del análisis: HU-1.0.7 por PD-02, HU-1.0.15 por PD-01)
-**Total hallazgos:** 42 — 0 críticos · 8 altos · 24 medios · 10 bajos
+**Total hallazgos:** 40 — 0 críticos · 7 altos · 23 medios · 10 bajos
+**Falsos positivos resueltos:** 2 (QA-038, QA-041 — RN-15 cubierta por módulo de visitas existente)
 
 ---
 
 ## Top 5 hallazgos prioritarios
 
-1. **QA-038** — RN-15 (reasignación de visitas entre preventores) sin HU. Agregar HU-1.0.34-PRAM-reasignacion-visita-preventor.
-2. **QA-005** — PD-04 bloquea HU-1.0.3: campos SAS exactos para "in itinere" y "robo/asalto con armas" sin confirmar con equipo de integración.
-3. **QA-020** — "Primera verificación" para firma del representante de trabajadores no está definida. Afecta HU-1.0.11 y HU-1.0.30.
-4. **QA-028** — Solapamiento HU-1.0.15 (bloqueada) / HU-1.0.20 (draft): al desbloquear PD-01 habrá que refactorizar alcances.
+1. **QA-005** — PD-04 bloquea HU-1.0.3: campos SAS exactos para "in itinere" y "robo/asalto con armas" sin confirmar con equipo de integración.
+2. **QA-020** — "Primera verificación" para firma del representante de trabajadores no está definida. Afecta HU-1.0.11 y HU-1.0.30.
+3. **QA-028** — Solapamiento HU-1.0.15 (bloqueada) / HU-1.0.20 (draft): al desbloquear PD-01 habrá que refactorizar alcances.
 5. **QA-013** — Secciones 04/06/07/08 del formulario SRT sin valores de ejemplo — bloquea UAT de HU-1.0.8.
 
 ---
@@ -73,10 +74,10 @@ date: 2026-06-22
 | QA-035 | HU-1.0.30 | Trazabilidad | Medio | HU-1.0.30 y HU-1.0.11 ambas dejan abierto si el flujo de ausencia de firma aplica solo a T3 o a todas las visitas | El control de firma puede no activarse en las visitas correctas | Resolver en conjunto HU-1.0.11 y HU-1.0.30: definir en cuáles tipos de visita aplica |
 | QA-036 | HU-1.0.32 | Ambigüedad | Medio | Trigger de alerta de egreso pendiente no claro: ¿al generar el PDF? ¿a las 24hs? ¿cuando quedan 24hs para el vencimiento de 72hs? | La alerta puede dispararse en el momento incorrecto | Definir el trigger exacto: cuándo y bajo qué condición se activa la alerta de egreso pendiente |
 | QA-037 | HU-1.0.32 | Contradicción | Bajo | HU-1.0.29 y HU-1.0.32 tienen triggers diferentes para la alerta de egreso pendiente | Doble implementación o implementación incorrecta del trigger | Alinear el trigger entre HU-1.0.29 y HU-1.0.32 |
-| QA-038 | HU — todas | Trazabilidad | Alto | RN-15 (reasignación de visitas entre preventores) no tiene HU asignada — gap total de cobertura de una regla de negocio | La funcionalidad de reasignación no se implementará si no tiene HU | Crear HU-1.0.34-PRAM-reasignacion-visita-preventor cubriendo RN-15 |
+| ~~QA-038~~ | HU — todas | ~~Trazabilidad~~ | ~~Alto~~ | ~~RN-15 (reasignación de visitas entre preventores) no tiene HU asignada~~ | ~~La funcionalidad de reasignación no se implementará si no tiene HU~~ | **RESUELTO** — RN-15 cubierta por módulo de visitas existente. Agregar referencia de dependencia en PRD PRAM. |
 | QA-039 | HU-1.0.5 | Contradicción | Medio | PRD Flujo 2 requiere "secciones 01-09 completas" para cerrar; HU-1.0.8 deja abierto cuáles son obligatorias | El BO puede cerrar con secciones críticas incompletas y el sistema no sabrá si bloquear | Definir en HU-1.0.8 y HU-1.0.5 exactamente qué campos son obligatorios para el cierre |
 | QA-040 | HU-1.0.11 | Ambigüedad | Medio | PRD y HU-1.0.11 dejan abierto si la firma del representante aplica en T1 o desde T3 | El control de firma puede activarse en tipo de visita incorrecto | Resolver: ¿en cuál tipo de visita se requiere y controla la firma del representante? |
-| QA-041 | HU — todas | Trazabilidad | Bajo | RN-15 no solo falta HU — tampoco aparece en backlog de HUs sugeridas del PRD sección 12. Gap silencioso | Puede perderse en futuros sprints si no se agrega formalmente | Agregar HU-1.0.34 al PRD sección 12 y al log-modulos.md |
+| ~~QA-041~~ | HU — todas | ~~Trazabilidad~~ | ~~Bajo~~ | ~~RN-15 no solo falta HU — tampoco aparece en backlog del PRD sección 12~~ | ~~Puede perderse en futuros sprints~~ | **RESUELTO** — RN-15 cubierta por módulo de visitas existente. No aplica crear HU-1.0.34. |
 
 ---
 
@@ -86,12 +87,12 @@ date: 2026-06-22
 |------|------|-------|------|-------|
 | Ambigüedad | 4 | 9 | 1 | **14** |
 | Omisión | 1 | 9 | 2 | **12** |
-| Trazabilidad | 2 | 3 | 1 | **6** |
+| Trazabilidad | 1 | 2 | 1 | **4** (2 resueltos como falsos positivos) |
 | No testable | 1 | 1 | 1 | **3** |
 | Contradicción | 0 | 2 | 1 | **3** |
 | Datos | 0 | 0 | 3 | **3** |
 | Terminología | 0 | 0 | 1 | **1** |
-| **Total** | **8** | **24** | **10** | **42** |
+| **Total activos** | **7** | **23** | **10** | **40** |
 
 ---
 
