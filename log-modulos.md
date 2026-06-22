@@ -5,7 +5,7 @@ Se actualiza automáticamente con cada transición de fase.
 
 | Módulo | Suggest | Brief | Discovery | PRD | HU | Proto | Estado | Última actualización |
 |--------|---------|-------|-----------|-----|----|-------|--------|---------------------|
-| PRAM | ✓ | ✓ | — | draft | — | — | PRD draft | 2026-06-17 |
+| PRAM | ✓ | ✓ | — | draft | 33/33 draft | — | HUs generadas | 2026-06-22 |
 
 ---
 
@@ -43,3 +43,4 @@ Se actualiza automáticamente con cada transición de fase.
 | 2026-06-17 | PRAM | — → suggest aprobado | 14 funcionalidades definidas. Must: F-01 a F-05, F-08. Should: F-06, F-07. Could: F-09 a F-11. Won't v1: F-12 a F-14. |
 | 2026-06-17 | PRAM | suggest → brief aprobado | brief-pram-001.md v1.2. 6 tipos de visita. 12 documentos. Discrepancia 24hs/72hs documentada. F-10 subido a should. |
 | 2026-06-17 | PRAM | brief → PRD draft | PRD-Pram-v1.0.md. 8 flujos, 19 RN, 32 HUs sugeridas. 4 definiciones pendientes (PD-01 a PD-04). PD-02 bloqueante HU-07. |
+| 2026-06-22 | PRAM | PRD → HUs generadas | 33 HUs en 5-hu/PRAM/PRAM-v1.0/. 31 en status draft. 2 blocked: HU-1.0.7 (PD-02 egreso anticipado), HU-1.0.15 (PD-01 hábiles/corridos T4). Discrepancia 24hs/72hs documentada en HU-1.0.28/HU-1.0.32. Notas PD-03 en HU-1.0.10, PD-04 en HU-1.0.12. |
