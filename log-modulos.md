@@ -44,3 +44,4 @@ Se actualiza automáticamente con cada transición de fase.
 | 2026-06-17 | PRAM | suggest → brief aprobado | brief-pram-001.md v1.2. 6 tipos de visita. 12 documentos. Discrepancia 24hs/72hs documentada. F-10 subido a should. |
 | 2026-06-17 | PRAM | brief → PRD draft | PRD-Pram-v1.0.md. 8 flujos, 19 RN, 32 HUs sugeridas. 4 definiciones pendientes (PD-01 a PD-04). PD-02 bloqueante HU-07. |
 | 2026-06-22 | PRAM | PRD → HUs generadas | 33 HUs en 5-hu/PRAM/PRAM-v1.0/. 31 en status draft. 2 blocked: HU-1.0.7 (PD-02 egreso anticipado), HU-1.0.15 (PD-01 hábiles/corridos T4). Discrepancia 24hs/72hs documentada en HU-1.0.28/HU-1.0.32. Notas PD-03 en HU-1.0.10, PD-04 en HU-1.0.12. |
+| 2026-06-22 | PRAM | HUs → QA Review | qa-review-pram-001.md/csv en 9-artifacts/. 42 hallazgos: 0 críticos, 8 altos, 24 medios, 10 bajos. Gap crítico: RN-15 sin HU (QA-038) → pendiente crear HU-1.0.34. |
