@@ -1,7 +1,7 @@
 ---
 epic: PRAM
 roles: BO, Preventor
-status: draft
+status: aprobado
 ---
 
 # PRD: PRAM — Gestión del Programa para la Reducción de Accidentes Mortales
@@ -161,10 +161,8 @@ documentación clasificada y semáforo de completitud.
 | `en seguimiento` | Investigación cerrada. Se ejecutan las visitas de verificación: post-medidas, localizaciones similares, 6 meses, 12 meses. | `en investigación` | → `egreso` (tras visita final de 12 meses, cumpliendo 1 año mínimo) |
 | `egreso` | Programa cerrado formalmente. ART comunicó a la SRT dentro de las 72hs de la visita final. | `en seguimiento` | — (estado terminal) |
 
-**Nota — Egreso anticipado `[POR DEFINIR — PD-02]`:**
-Aplica para tareas temporales, estacionales u obras. El brief indica que requiere
-una "auditoría final previa" como prerequisito. Pendiente de definición: ¿es una
-visita adelantada del seguimiento 12 meses o un documento separado? ¿Quién autoriza?
+**Nota — Egreso anticipado (PD-02 resuelto 2026-06-25):**
+Aplica cuando el campo "Tipo de establecimiento" del formulario SRT indica tarea temporal, estacional u obra. El BO puede iniciar el flujo de egreso anticipado sin esperar los 12 meses. Prerequisito: "auditoría final previa" cargada en el sistema. ⚠️ Pendiente de confirmación: qué tipo de visita es la auditoría final (¿T6 adelantada o proceso separado?) y quién la autoriza (HU-07 en draft).
 
 ---
 
@@ -353,12 +351,12 @@ propios.
 Si las medidas NO son permanentes en la visita final:
 1. Preventor registra la no-permanencia.
 2. BO genera reporte PDF a SRT dentro de 24 horas.
-3. El PRAM continúa en seguimiento. [POR DEFINIR — PD-02 — qué sucede a continuación]
+3. El PRAM continúa en seguimiento hasta que las medidas sean permanentes o se resuelva normativamente.
 
-Egreso anticipado [POR DEFINIR — PD-02]:
-Aplica para tareas temporales, estacionales u obras.
+Egreso anticipado (PD-02 resuelto 2026-06-25):
+Aplica cuando "Tipo de establecimiento" en formulario SRT indica tarea temporal, estacional u obra.
 Prerrequisito: "auditoría final previa" cargada en el sistema.
-Pending: definición de qué es la auditoría final y quién la autoriza.
+⚠️ Pendiente de confirmación: qué tipo de visita es la auditoría final y quién la autoriza.
 ```
 
 ---
