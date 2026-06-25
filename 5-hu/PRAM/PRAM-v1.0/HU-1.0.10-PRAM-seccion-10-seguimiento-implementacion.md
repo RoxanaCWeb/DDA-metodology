@@ -19,6 +19,7 @@ origin: PRD-Pram-v1.0
 
 ## Contexto de Dominio
 
+- **Relación con sección 09**: La sección 09 tiene un checkbox "Hecho" por medida para verificación rápida. La sección 10 es el seguimiento detallado: fecha real de implementación, evidencia y evaluación de efectividad. Ambas son independientes — completar una no modifica la otra.
 - **Sección 10**: "Seguimiento de implementación de medidas". Deshabilitada en ROAM; se habilita en este módulo.
 - Por cada medida registrada en sección 09, la sección 10 permite registrar:
   - `implementada`: sí / no

@@ -9,7 +9,7 @@ date: 2026-06-19
 origin: PRD-Pram-v1.0
 ---
 
-# HU-1.0.8-PRAM — Completar formulario SRT secciones 01-08 (datos del accidente y árbol de causas)
+# HU-1.0.8-PRAM — Completar formulario SRT secciones 01-08 (datos del accidente, codificación y árbol de causas)
 
 ## Narrativa Principal
 
@@ -20,7 +20,9 @@ origin: PRD-Pram-v1.0
 ## Contexto de Dominio
 
 - **Formulario SRT**: Documento de investigación de 12 secciones. Existe en ROAM; se mantiene para PRAM. La sección 10 (deshabilitada en ROAM) se habilita en este módulo.
-- **Secciones 01-08**: Datos del accidente, datos del trabajador, datos del empleador, descripción del accidente, árbol de causas (metodología multicausal).
+- **Secciones 01-08**: Datos del trabajador (01), datos del empleador (02), datos ART (03), lugar del accidente (04), codificación del accidente (05 — zona del cuerpo, naturaleza lesión, forma, agente causante), árbol de causas (06/07 — ⚠️ sección exacta a confirmar contra el formulario SRT vigente), FPA (08).
+- **Secciones 01-02 (mixtas)**: Contienen campos readonly (sincronizados desde SAS: nombre, CUIL/CUIT, domicilio del empleador, etc.) Y campos editables propios del formulario SRT (Sección 01: Sexo, Nacionalidad, Código CIUO, Antigüedad en el puesto, Domicilio del trabajador. Sección 02: Dotación actual, Código CIIU). Estos últimos no existen en SAS y se completan directamente en SIMP.
+- **Sección 03 (mixta)**: Datos de la ART. Al igual que las secciones 01-02, contiene campos readonly desde SAS (razón social de la ART, N° de póliza) y campos editables propios del formulario SRT. ⚠️ Lista exacta de campos editables en sección 03 pendiente de confirmación contra el formulario SRT vigente.
 - **Árbol de causas**: Metodología obligatoria del PRAM. Enfoque multicausal — prohíbe normativamente el uso de "distracción del trabajador" o "acto inseguro" como causas raíz.
 - El formulario se puede guardar parcialmente (progreso). No es necesario completarlo todo de una vez.
 - El BO y el Preventor pueden completar el formulario en distintos momentos del proceso de investigación.
@@ -33,11 +35,13 @@ origin: PRD-Pram-v1.0
 **Dado que** existe el PRAM `pram_id: "PRAM-2026-0045"` con `estado: "en_investigacion"`
 Y el formulario SRT está habilitado para edición,
 **Cuando** el BO completa los campos de las secciones 01-08:
-- Sección 01: datos del trabajador (readonly desde SAS — no editable)
-- Sección 02: datos del empleador (readonly desde SAS)
-- Sección 03: datos del accidente — `fecha_hora_ocurrencia: "2026-06-18T09:30"`, `lugar: "Sector de prensas — Planta Principal"`, `descripcion: "El trabajador sufrió aplastamiento de mano derecha al quedar atrapado en la prensa hidráulica PH-04 durante la operación de retiro de piezas."`
-- Sección 05: árbol de causas — causas identificadas: `["Ausencia de dispositivo de seguridad en prensa PH-04", "Falta de procedimiento escrito para el retiro de piezas", "Sin capacitación específica para la tarea"]`
-- Secciones 04, 06, 07, 08: datos de testigos, condiciones ambientales, factores organizacionales, FPA
+- Sección 01: datos del trabajador — campos readonly desde SAS: `nombre_trabajador`, `cuil`, `fecha_nacimiento`. Campos editables en SIMP: `sexo: "M"`, `nacionalidad: "Argentina"`, `codigo_ciuo: "8122"`, `antiguedad_puesto: "3 años"`, `domicilio_trabajador: "Av. Corrientes 1234, CABA"`
+- Sección 02: datos del empleador — campos readonly desde SAS: `razon_social`, `cuit`, `domicilio_empleador`. Campos editables en SIMP: `dotacion_actual: 45`, `codigo_ciiu: "2893"`
+- Sección 03: datos ART — campos readonly desde SAS: `razon_social_art`, `nro_poliza`. Campos editables en SIMP: ⚠️ confirmar lista contra formulario SRT vigente
+- Sección 04: lugar del accidente — `provincia: "Buenos Aires (GBA)"`, `fecha_hora_ocurrencia: "2026-06-18T09:30"`, `lugar: "Sector de prensas — Planta Principal"`, `descripcion: "El trabajador sufrió aplastamiento de mano derecha al quedar atrapado en la prensa hidráulica PH-04 durante la operación de retiro de piezas."`
+- Sección 05: codificación del accidente — `zona_cuerpo: "Mano derecha"`, `naturaleza_lesion: "Aplastamiento"`, `forma_accidente: "Atrapamiento"`, `agente_causante: "Prensa hidráulica"`
+- Sección 06/07: árbol de causas — causas identificadas: `["Ausencia de dispositivo de seguridad en prensa PH-04", "Falta de procedimiento escrito para el retiro de piezas", "Sin capacitación específica para la tarea"]` ⚠️ Confirmar número de sección exacto
+- Sección 08: FPA
 Y hace clic en "Guardar progreso",
 **Entonces** el sistema guarda el formulario con estado `formulario_seccion_01_08: "en_progreso"`
 Y registra en historial: `"Formulario SRT secciones 01-08 actualizado por {usuario_bo} el 2026-06-20."`
@@ -48,7 +52,7 @@ Y permite continuar la edición en la próxima sesión
 ### Escenarios de Error / Edge Cases
 
 #### Escenario: BO intenta guardar sección 05 con "distracción del trabajador" como causa raíz
-**Dado que** el BO completó el árbol de causas en sección 05
+**Dado que** el BO completó el árbol de causas en sección 06/07
 Y registró como causa raíz `causa_raiz: "Distracción del trabajador"`,
 **Cuando** el BO intenta guardar,
 **Entonces** el sistema muestra advertencia: `"La causa 'Distracción del trabajador' no es una causa raíz válida según la metodología de Árbol de Causas (Res. SRT 1392/2005). Las causas raíz deben ser disfunciones del sistema, no acciones del trabajador. ¿Deseás continuar de todos modos?"`
@@ -61,10 +65,16 @@ Y permite al BO confirmar o editar antes de guardar
 Y muestra: `"El formulario SRT estará disponible para edición una vez iniciada la investigación (HU-1.0.4)."`
 
 #### Escenario: BO intenta guardar campos de cabecera (datos SAS) con modificaciones
-**Dado que** los datos del trabajador y del empleador (secciones 01-02) llegan readonly desde SAS,
-**Cuando** el BO intenta editar el `nombre_trabajador` o el `cuit_empleador`,
+**Dado que** las secciones 01-02 y 03 tienen campos mixtos — algunos readonly desde SAS y otros editables en SIMP,
+**Cuando** el BO intenta editar el `nombre_trabajador` (readonly), el `cuit_empleador` (readonly) o el `razon_social_art` (readonly),
 **Entonces** el sistema no permite la edición de esos campos
 Y muestra: `"Este campo es de solo lectura. Los datos del siniestro se sincronizan desde SAS."`
+
+#### Escenario: BO edita campos propios del formulario SRT en secciones 01-02
+**Dado que** el BO accede a la Sección 01 del formulario SRT,
+**Cuando** completa `sexo: "M"`, `nacionalidad: "Argentina"`, `codigo_ciuo: "8122"`, `antiguedad_puesto: "3 años"`,
+**Entonces** el sistema acepta la edición de esos campos
+Y los guarda como parte del formulario SRT (no sincroniza a SAS)
 
 ---
 
@@ -78,7 +88,9 @@ Y muestra: `"Este campo es de solo lectura. Los datos del siniestro se sincroniz
 ## Datos y Reglas de Negocio
 
 - El árbol de causas es obligatorio para poder cerrar la investigación (HU-1.0.5 valida completitud).
-- Las secciones 01-02 contienen datos readonly de SAS; no son editables desde SIMP.
+- Las secciones 01-02 son **mixtas**: los datos del siniestro (nombre, CUIL, CUIT, domicilio del empleador) son readonly desde SAS. Los campos propios del formulario SRT (Sexo, Nacionalidad, Código CIUO, Antigüedad en el puesto, Domicilio del trabajador, Dotación actual, Código CIIU) son editables en SIMP.
+- La sección 03 es también **mixta**: campos de la ART (razón social, N° de póliza) son readonly desde SAS. Los campos editables en SIMP están pendientes de confirmación.
+- ⚠️ El número exacto de la sección del árbol de causas (06 o 07) debe confirmarse contra el formulario SRT vigente (Res. SRT 1392/2005). Las capturas disponibles muestran hasta sección 05 (codificación) y sección 09 (medidas).
 - El formulario admite guardado parcial. Los campos requeridos se validan al intentar cerrar la investigación.
 - La metodología del Árbol de Causas excluye normativamente "distracción" y "acto inseguro" como causas raíz (advertencia — no bloqueo hard).
 - El FPA (Factor Potencial de Accidente) se documenta en sección 08. Es la base para la replicación en establecimientos similares.
@@ -118,3 +130,6 @@ dependencias:
 - [ ] Confirmar si el preventor puede editar el formulario en las mismas secciones que el BO o solo en un subconjunto.
 - [ ] Confirmar el comportamiento de concurrencia si BO y preventor editan el mismo formulario simultáneamente.
 - [ ] Confirmar si la advertencia sobre "distracción" debe ser un bloqueo hard o solo advertencia (actualmente: advertencia).
+- [ ] Confirmar el número de sección del árbol de causas en el formulario SRT vigente (captura disponible solo hasta sección 05).
+- [ ] Confirmar lista completa de campos editables vs. readonly en secciones 01 y 02 — las capturas muestran los campos de ROAM, confirmar si PRAM hereda exactamente la misma lista.
+- [ ] Confirmar lista completa de campos editables vs. readonly en sección 03 (datos ART) — ¿el N° de póliza es editable en SIMP o solo readonly desde SAS?

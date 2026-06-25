@@ -33,11 +33,11 @@ origin: PRD-Pram-v1.0
 **Dado que** el BO `"operador01"` accede a la pantalla "Gestión de Programas — PRAM",
 **Entonces** el sistema muestra la grilla con las columnas:
 
-| N° PRAM | Siniestro | Empleador | Estado | Semáforo | Fecha 0 | Próx. Vencimiento | Preventor | Alertas |
-|---------|-----------|-----------|--------|----------|---------|------------------|-----------|---------|
-| PRAM-2026-0045 | SAS-2026-00100 | Metalúrgica SA | en_seguimiento | 🔴 | 2026-06-18 | T3: 2026-07-20 (VENCIDA) | Ana García | 2 |
-| PRAM-2026-0040 | SAS-2026-00085 | Construcciones SRL | en_investigacion | 🟡 | 2026-06-01 | T1: 2026-06-04 | Carlos López | 1 |
-| PRAM-2026-0038 | SAS-2026-00071 | Transporte Norte SA | activado | ⬜ | 2026-05-25 | — | (sin asignar) | 0 |
+| N° PRAM | Siniestro | Tipo | Empleador | Estado | Semáforo | Fecha 0 | Próx. Vencimiento | Preventor | Alertas |
+|---------|-----------|------|-----------|--------|----------|---------|------------------|-----------|---------|
+| PRAM-2026-0045 | SAS-2026-00100 | AT | Metalúrgica SA | en_seguimiento | 🔴 | 2026-06-18 | T3: 2026-07-20 (VENCIDA) | Ana García | 2 |
+| PRAM-2026-0040 | SAS-2026-00085 | EP | Construcciones SRL | en_investigacion | 🟡 | 2026-06-01 | T1: 2026-06-04 | Carlos López | 1 |
+| PRAM-2026-0038 | SAS-2026-00071 | Accidente in itinere | Transporte Norte SA | activado | ⬜ | 2026-05-25 | — | (sin asignar) | 0 |
 
 Y el BO puede ordenar por cualquier columna
 Y el BO puede hacer clic en una fila para navegar al detalle del PRAM
@@ -47,6 +47,12 @@ Y el BO puede hacer clic en una fila para navegar al detalle del PRAM
 **Cuando** el sistema aplica el filtro,
 **Entonces** la grilla muestra solo los PRAMs con `estado: "en_seguimiento"`
 Y el total de filas se actualiza: `"Mostrando 8 de 21 PRAMs"`
+
+#### Escenario: BO filtra la grilla por tipo de siniestro
+**Dado que** el BO selecciona `tipo: "AT"` en el filtro,
+**Cuando** el sistema aplica el filtro,
+**Entonces** la grilla muestra solo los PRAMs cuyo siniestro SAS corresponde a Accidente de Trabajo (AT)
+Y el total de filas se actualiza
 
 #### Escenario: BO filtra la grilla por preventor
 **Dado que** el BO selecciona `preventor: "Ana García"` en el filtro,
@@ -85,7 +91,8 @@ Y el total de filas se actualiza: `"Mostrando 8 de 21 PRAMs"`
 
 - La grilla muestra PRAMs en estados: activado, en_investigacion, en_seguimiento. Los PRAMs en "egreso" están en una vista de historial separada.
 - El semáforo de la grilla usa la misma lógica de HU-1.0.26.
-- Los filtros disponibles: estado, preventor, rango de Fecha 0, rango de próximo vencimiento.
+- Los filtros disponibles: estado, tipo de siniestro (AT · EP · Accidente in itinere), preventor, rango de Fecha 0, rango de próximo vencimiento.
+- La columna "Tipo" muestra el tipo de siniestro SAS: AT (Accidente de Trabajo), EP (Enfermedad Profesional), o Accidente in itinere. Se sincroniza desde SAS.
 - La columna "Próx. Vencimiento" muestra la fecha límite de la visita más urgente no completada.
 
 ## Lo que NO cubre esta HU

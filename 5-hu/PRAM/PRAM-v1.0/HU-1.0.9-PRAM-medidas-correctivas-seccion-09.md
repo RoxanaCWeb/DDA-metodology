@@ -20,9 +20,10 @@ origin: PRD-Pram-v1.0
 ## Contexto de Dominio
 
 - **Sección 09**: Medidas correctivas del formulario de investigación SRT. No es obligatorio registrar medidas (pueden no existir en casos administrativos o policiales). Si no hay medidas, el campo de observaciones sí es obligatorio.
-- **Plazos estándar**: 30, 60 o 90 días desde Fecha 0. El sistema precalcula la fecha límite; el BO puede ajustarla con datepicker.
+- **Plazos estándar**: 30, 60 o 90 días desde Fecha 0. A diferencia del módulo ROAM (donde el datepicker de plazo es libre y sin presets), en PRAM el BO selecciona primero un plazo estándar (30/60/90 días) y luego puede ajustar la fecha precalculada con un datepicker si hay acuerdo con el empleador.
 - **Fecha límite de medidas**: Es el punto de referencia para calcular la fecha de las visitas T3 (fin plazo + 3 días hábiles) y T4 (fin plazo + 7 días).
 - **Replicación en similares**: Las medidas registradas en sección 09 se replican automáticamente en establecimientos similares (HU-1.0.19).
+- **Hecho**: Checkbox por medida en sección 09. El BO lo marca cuando la medida fue implementada. Es una verificación rápida — no reemplaza el seguimiento detallado de sección 10 (HU-1.0.10). Son independientes.
 
 ## Criterios de Aceptación
 
@@ -44,6 +45,13 @@ Y registra en historial: `"Sección 09 actualizada. 2 medidas correctivas regist
 **Cuando** el BO selecciona plazo estándar de 30 días (fecha calculada: "2026-07-18") y luego la ajusta con el datepicker a `"2026-07-25"` (negociación acordada con el empleador),
 **Entonces** el sistema guarda `fecha_limite_medidas: "2026-07-25"` (respeta la fecha manual del BO)
 Y muestra indicación: `"Fecha ajustada manualmente. Fecha estándar (30 días): 2026-07-18. Fecha acordada: 2026-07-25."`
+
+#### Escenario D: BO marca una medida como "Hecho"
+**Dado que** el PRAM `"PRAM-2026-0045"` tiene sección 09 con `medida_1: { descripcion: "Instalar protector de zona peligrosa en prensa PH-04", estado_implementacion: "pendiente" }`,
+**Cuando** el BO marca el checkbox "Hecho" de `medida_1`,
+**Entonces** el sistema actualiza `medida_1.hecho: true` y `medida_1.fecha_hecho: "2026-08-10"`
+Y registra en historial: `"Medida 'Instalar protector de zona peligrosa en prensa PH-04' marcada como Hecho el 2026-08-10."`
+Y la sección 10 permanece sin cambios (son independientes)
 
 #### Escenario C: BO registra "sin medidas" con observaciones
 **Dado que** el PRAM `"PRAM-2026-0046"` tiene `estado: "en_investigacion"` y el accidente fue de tipo administrativo,
@@ -87,6 +95,7 @@ Y registra: `"Sección 09 sin medidas. Observaciones registradas."`
 - Plazos estándar disponibles: 30, 60, 90 días desde Fecha 0. El BO puede ajustar la fecha con datepicker.
 - No se puede registrar una fecha anterior a Fecha 0.
 - Las medidas de sección 09 se replican automáticamente en establecimientos similares al registrarlos (HU-1.0.19).
+- El campo "Hecho" en sección 09 es independiente del seguimiento en sección 10. Marcar "Hecho" no completa ni modifica la sección 10, y viceversa.
 
 ## Lo que NO cubre esta HU
 
@@ -125,6 +134,7 @@ dependencias:
 
 ## Acceptance Checklist
 
+- [ ] Confirmar si marcar "Hecho" en sección 09 genera alguna notificación o alerta automática, o es solo un registro visual.
 - [ ] Confirmar si el BO puede modificar las medidas después de cerrar la investigación o quedan bloqueadas.
 - [ ] Confirmar si existe algún campo de "observaciones" obligatorio cuando hay medidas también (o solo cuando no las hay).
 - [ ] Confirmar si las medidas registradas por el Preventor durante la investigación también van a sección 09 o a sección 10.

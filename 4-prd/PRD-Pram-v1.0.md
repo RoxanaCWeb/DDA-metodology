@@ -230,7 +230,7 @@ visita adelantada del seguimiento 12 meses o un documento separado? ¿Quién aut
 ```
 
 **Reglas de negocio:**
-- RN-04: El plazo de investigación depende de la región del siniestro (campo de SAS — ver PD-04).
+- RN-04: El plazo de investigación depende de la región del siniestro. La región se determina con el campo Provincia de la sección 04 (Lugar del accidente) del formulario SRT. CABA y partidos del GBA → plazo visita INVESTIGACIÓN PRAM (T1) = 72hs. Resto del país → 7 días.
 - RN-05: Las medidas correctivas (sección 09) no son obligatorias. Si no hay medidas, el campo de observaciones sí es obligatorio.
 - RN-06: La firma del representante de trabajadores tiene plazo de 5 días hábiles desde la primera verificación. Si no se registra, se activa el flujo de notificación a SRT.
 
@@ -439,11 +439,11 @@ T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 me
 | # | Definición pendiente | HUs afectadas | Impacto si no se resuelve |
 |---|---------------------|---------------|--------------------------|
 | PD-01 | **D-03: ¿Los 7 días de la verificación de localizaciones similares son hábiles o corridos?** | HU-15 | El cálculo de la fecha límite de visita tipo 4 puede ser incorrecto. Diferencia de hasta 2-4 días en el vencimiento. |
-| PD-02 | **P-02: Egreso anticipado — ¿visita adelantada del seguimiento 12 meses o documento separado? ¿Quién autoriza?** | HU-07 | Sin definición no se puede escribir la HU de egreso anticipado. |
+| ~~PD-02~~ | **Resuelto 2026-06-25** — La condición de elegibilidad para egreso anticipado es el campo "Tipo de establecimiento" en el formulario SRT. Cuando indica tarea temporal, estacional u obra, el BO puede iniciar el flujo de egreso anticipado sin esperar los 12 meses. La "auditoría final previa" (normativa, sección 4.4 Res. 1392/2005) es el prerequisito. ⚠️ Pendiente de confirmación: qué tipo de visita es la auditoría final (¿T6 adelantada o proceso separado?) y quién la autoriza. HU-07 desbloqueada como draft. | ~~HU-07~~ | — |
 | PD-03 | **Campos de sección 10 [SUGERENCIA]:** por cada medida de sección 09: implementada (sí/no), fecha verificación real, efectos observados o razones de no aplicación. Basado en Planilla III del Árbol de Causas. Pendiente validación con cliente. | HU-10 | Sección 10 puede no cubrir lo requerido normativamente. Riesgo en auditoría SRT. |
-| PD-04 | **Campo en SAS para determinar región del siniestro** (CABA/GBA ≤100km vs resto del país): necesario para calcular el plazo de investigación correcto (72hs vs 7 días). | HU-01, HU-12 | Sin este campo el sistema no puede calcular el plazo de investigación automáticamente. |
+| ~~PD-04~~ | **Resuelto 2026-06-25** — La región del siniestro se determina con el campo Provincia de la sección 04 (Lugar del accidente) del formulario SRT. CABA y partidos del GBA → plazo visita INVESTIGACIÓN PRAM (T1) = 72hs. Resto del país → 7 días. No requiere campo adicional de integración con SAS. | ~~HU-01, HU-12~~ | — |
 
-> ⚠️ **PD-02 es bloqueante** — HU-07 (egreso anticipado) tendrá status: blocked hasta que se resuelva.
+> PD-02 resuelto 2026-06-25 — HU-07 desbloqueada como draft. Confirmación pendiente sobre tipo de visita y autorización.
 > PD-03 no bloquea el desarrollo pero sí la certificación normativa; validar con cliente antes del inicio de HU-10.
 
 ---
@@ -459,7 +459,7 @@ T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 me
 - **HU-04:** Inicio de investigación: asignación de preventor y transición a "en investigación"
 - **HU-05:** Cierre de investigación y transición a "en seguimiento"
 - **HU-06:** Egreso normativo del PRAM tras visita final de 12 meses
-- **HU-07:** Egreso anticipado del PRAM (tareas temporales/estacionales/obras) ⚠️ Bloqueada por: PD-02
+- **HU-07:** Egreso anticipado del PRAM (tareas temporales/estacionales/obras)
 
 ### Formulario de investigación SRT (F-03)
 - **HU-08:** Completar formulario SRT secciones 01-08 (datos del accidente, árbol de causas)
@@ -468,7 +468,7 @@ T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 me
 - **HU-11:** Alerta y reporte PDF a SRT por ausencia de firma del representante de trabajadores
 
 ### Visitas (F-04)
-- **HU-12:** Registro de primera visita-investigación con fecha límite calculada según región ⚠️ Pendiente: PD-04
+- **HU-12:** Registro de primera visita-investigación con fecha límite calculada según región (Provincia sección 04)
 - **HU-13:** Registro de visitas adicionales de investigación
 - **HU-14:** Verificación post-medidas (tipo 3): fecha límite + registro cumplimiento/incumplimiento
 - **HU-15:** Verificación de localizaciones similares (tipo 4): fecha límite [D-03 POR DEFINIR] ⚠️ Bloqueada por: PD-01
