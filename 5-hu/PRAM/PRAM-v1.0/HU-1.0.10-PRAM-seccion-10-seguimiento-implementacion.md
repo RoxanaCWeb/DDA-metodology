@@ -71,6 +71,12 @@ Y activa alerta al BO: `"La medida M-002 de PRAM-2026-0045 no fue implementada. 
 **Cuando** el BO intenta registrar `fecha_verificacion_real: "2026-06-10"`,
 **Entonces** el sistema rechaza la fecha y muestra: `"La fecha de verificación no puede ser anterior a la Fecha 0 (2026-06-18)."`
 
+#### Escenario: BO intenta acceder a sección 10 en PRAM en estado "activado"
+**Dado que** el PRAM `"PRAM-2026-0049"` tiene `estado: "activado"`,
+**Cuando** el BO intenta acceder a la sección 10,
+**Entonces** el sistema muestra la sección en modo solo lectura
+Y muestra: `"La sección 10 estará disponible para edición una vez iniciada la investigación (HU-1.0.4)."`
+
 ---
 
 ### Checklist de escenarios implícitos
@@ -90,8 +96,9 @@ Y activa alerta al BO: `"La medida M-002 de PRAM-2026-0045 no fue implementada. 
 > - `efectos_observados`: texto libre (requerido si implementada=true)
 > - `razones_no_aplicacion`: texto libre (requerido si implementada=false)
 
+- La sección 10 es editable en estados `en_investigacion` y `en_seguimiento`. En estados `activado` y `egreso` es solo lectura.
 - La sección 10 existe una vez por medida registrada en sección 09.
-- Puede completarse tanto por el BO como por el Preventor durante las visitas.
+- Puede completarse tanto por el BO de forma independiente como por el Preventor durante las visitas.
 - Una medida no implementada debe generar una verificación de si aplica notificación a SRT.
 
 ## Lo que NO cubre esta HU

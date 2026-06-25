@@ -33,7 +33,7 @@ origin: PRD-Pram-v1.0
 - `medida_2: { id: "M-002", descripcion: "Capacitar operarios en procedimiento de retiro de piezas", fecha_limite: "2026-08-17" }`
 **Cuando** el BO registra 2 establecimientos similares: "Planta Quilmes" y "Planta La Plata" (HU-1.0.18),
 **Entonces** el sistema crea automáticamente:
-- Para "Planta Quilmes": `medida_Q-001: { descripcion: "Instalar protector en prensa [equivalente]", fecha_limite: "2026-08-17", origen: "M-001", establecimiento: "Planta Quilmes" }` y `medida_Q-002: { descripcion: "Capacitar operarios en procedimiento de retiro de piezas", fecha_limite: "2026-08-17", origen: "M-002", establecimiento: "Planta Quilmes" }`
+- Para "Planta Quilmes": `medida_Q-001: { descripcion: "Instalar protector en prensa PH-04", fecha_limite: "2026-08-17", origen: "M-001", establecimiento: "Planta Quilmes" }` y `medida_Q-002: { descripcion: "Capacitar operarios en procedimiento de retiro de piezas", fecha_limite: "2026-08-17", origen: "M-002", establecimiento: "Planta Quilmes" }`
 - Para "Planta La Plata": ídem, con `establecimiento: "Planta La Plata"`
 Y el BO puede ver las medidas replicadas en la vista de cada establecimiento
 Y registra en historial: `"Medidas replicadas automáticamente en 2 establecimientos similares: Planta Quilmes, Planta La Plata."`
@@ -67,7 +67,7 @@ Y registra: `"Medida M-003 replicada en establecimientos similares."`
 
 ## Datos y Reglas de Negocio
 
-- **RN-08**: Las medidas para establecimientos similares son idénticas a las del establecimiento principal con el mismo plazo. No se pueden modificar individualmente (confirmar con cliente — Acceptance Checklist).
+- **RN-08**: Las medidas replicadas son **copia textual exacta** de las del establecimiento principal, con el mismo plazo. La descripción no se adapta automáticamente por establecimiento. Si el BO necesita ajustar la descripción para un establecimiento específico, lo hace manualmente post-creación (fuera del alcance de esta HU).
 - La replicación es automática al registrar establecimientos similares con `aplica: true`.
 - Si se agregan medidas después de registrar establecimientos, el sistema debe alertar y ofrecer replicar.
 

@@ -21,8 +21,7 @@ origin: PRD-Pram-v1.0
 
 - **Visita T4**: Verificación de localizaciones similares. Aplica SOLO si hay establecimientos similares registrados.
 - **Cantidad**: Una visita T4 por cada establecimiento similar (no por el establecimiento principal — ese es T3).
-- **Fecha límite**: `fin_plazo_acordado_medidas + 7 días [PD-01: hábiles o corridos — POR DEFINIR]`.
-- **PD-01**: El tipo de días (hábiles o corridos) está pendiente de resolución con el cliente. Diferencia potencial: hasta 2-4 días.
+- **Fecha límite**: `fin_plazo_acordado_medidas + 7 días HÁBILES`.
 - Documentos requeridos para T4: Constancia verificación loc. similares, Acta/constancia de visita (firmante: Rep. trabajadores), Fotos/anexos.
 
 ## Criterios de Aceptación
@@ -31,7 +30,7 @@ origin: PRD-Pram-v1.0
 
 #### Escenario: Preventor verifica cumplimiento en establecimiento similar T4
 **Dado que** el PRAM `pram_id: "PRAM-2026-0045"` tiene 1 establecimiento similar "Planta Quilmes"
-Y la visita T4 para "Planta Quilmes" tiene `fecha_limite: "2026-07-25"` (fin_plazo "2026-07-18" + 7 días [D-03 POR DEFINIR])
+Y la visita T4 para "Planta Quilmes" tiene `fecha_limite: "2026-07-28"` (fin_plazo "2026-07-18" + 7 días hábiles)
 Y la visita T4 está asignada al Preventor `"Ana García"`,
 **Cuando** el Preventor `"Ana García"` realiza la visita el `"2026-07-23"` y registra:
 - `fecha_visita: "2026-07-23"`
@@ -77,7 +76,7 @@ Y el Preventor "Carlos López" intenta completarla,
 
 - **RN-12 — DISCREPANCIA DOCUMENTADA**: Plazo notificación incumplimiento a SRT: **24hs** (cliente, prevalece) vs **72hs** (Res. 1392/2005). Parametrizable.
 - Una instancia T4 por cada establecimiento similar — no por el establecimiento principal (ese tiene T3).
-- **PD-01**: Los 7 días del plazo de T4 pueden ser hábiles o corridos — no definido. Documentado como pendiente.
+- **Plazo T4**: 7 días HÁBILES desde el fin del plazo acordado de medidas (PD-01 resuelto 2026-06-25).
 
 ## Lo que NO cubre esta HU
 
@@ -106,5 +105,5 @@ dependencias:
 
 ## Acceptance Checklist
 
-- [ ] **Resolver PD-01**: confirmar si los 7 días del plazo de T4 son hábiles o corridos. Impacta la fecha límite de la visita.
+- [x] PD-01 resuelto: 7 días HÁBILES (2026-06-25).
 - [ ] Confirmar el default de producción para plazo de notificación de incumplimiento (24hs vs 72hs — RN-12).

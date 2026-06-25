@@ -250,7 +250,7 @@ visita adelantada del seguimiento 12 meses o un documento separado? ¿Quién aut
    a. Por cada establecimiento se replican las medidas correctivas de sección 09
       (mismas medidas, mismo plazo que el establecimiento principal)
    b. Se programa la visita tipo 4 "Verificación localizaciones similares"
-      Fecha límite: Fin plazo acordado + 7 días [D-03: hábiles o corridos — POR DEFINIR]
+      Fecha límite: Fin plazo acordado + 7 días HÁBILES
    c. El seguimiento de 6 meses generará una visita por cada establecimiento
       similar además de la del establecimiento principal
 ```
@@ -272,7 +272,7 @@ Visita tipo 3 — Verificación post-medidas
   Si incumplimiento: BO genera reporte PDF a SRT dentro de 24hs
 
 Visita tipo 4 — Verificación localizaciones similares
-  Fecha límite: Fin plazo acordado + 7 días [D-03: hábiles o corridos — POR DEFINIR]
+  Fecha límite: Fin plazo acordado + 7 días HÁBILES
   Solo si hay establecimientos similares registrados
   Si incumplimiento: BO genera reporte PDF a SRT dentro de 24hs
 
@@ -388,7 +388,7 @@ El sistema genera alertas automáticas al BO y preventor cuando:
 | Falta firma representante trabajadores | +5 días hábiles desde 1ª verificación | BO | Generar reporte PDF a SRT |
 | Verificación post-medidas | Fin plazo acordado + 3 días HÁBILES | BO / Preventor | Completar y documentar visita tipo 3 |
 | Incumplimiento post-medidas | Dentro de 24hs de la visita | BO | Generar reporte PDF a SRT |
-| Verificación loc. similares | Fin plazo acordado + 7 días [D-03 POR DEFINIR] | BO / Preventor | Completar y documentar visita tipo 4 |
+| Verificación loc. similares | Fin plazo acordado + 7 días HÁBILES | BO / Preventor | Completar y documentar visita tipo 4 |
 | Incumplimiento loc. similares | Dentro de 24hs de la visita | BO | Generar reporte PDF a SRT |
 | Seguimiento 6 meses | Fecha 0 + 6 meses (ventana ±15 días) | BO / Preventor | Completar visita tipo 5 |
 | Seguimiento 12 meses | Fecha 0 + 12 meses (ventana ±15 días) | BO / Preventor | Completar visita tipo 6 |
@@ -438,7 +438,7 @@ T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 me
 
 | # | Definición pendiente | HUs afectadas | Impacto si no se resuelve |
 |---|---------------------|---------------|--------------------------|
-| PD-01 | **D-03: ¿Los 7 días de la verificación de localizaciones similares son hábiles o corridos?** | HU-15 | El cálculo de la fecha límite de visita tipo 4 puede ser incorrecto. Diferencia de hasta 2-4 días en el vencimiento. |
+| ~~PD-01~~ | **Resuelto 2026-06-25** — Los 7 días de plazo para la visita SEGUIMIENTO PRAM - ESTABLECIMIENTO SIMILAR / STRO (T4) son **HÁBILES**. Fecha límite = `fin_plazo_acordado_medidas + 7 días hábiles`. | ~~HU-15~~ | — |
 | ~~PD-02~~ | **Resuelto 2026-06-25** — La condición de elegibilidad para egreso anticipado es el campo "Tipo de establecimiento" en el formulario SRT. Cuando indica tarea temporal, estacional u obra, el BO puede iniciar el flujo de egreso anticipado sin esperar los 12 meses. La "auditoría final previa" (normativa, sección 4.4 Res. 1392/2005) es el prerequisito. ⚠️ Pendiente de confirmación: qué tipo de visita es la auditoría final (¿T6 adelantada o proceso separado?) y quién la autoriza. HU-07 desbloqueada como draft. | ~~HU-07~~ | — |
 | PD-03 | **Campos de sección 10 [SUGERENCIA]:** por cada medida de sección 09: implementada (sí/no), fecha verificación real, efectos observados o razones de no aplicación. Basado en Planilla III del Árbol de Causas. Pendiente validación con cliente. | HU-10 | Sección 10 puede no cubrir lo requerido normativamente. Riesgo en auditoría SRT. |
 | ~~PD-04~~ | **Resuelto 2026-06-25** — La región del siniestro se determina con el campo Provincia de la sección 04 (Lugar del accidente) del formulario SRT. CABA y partidos del GBA → plazo visita INVESTIGACIÓN PRAM (T1) = 72hs. Resto del país → 7 días. No requiere campo adicional de integración con SAS. | ~~HU-01, HU-12~~ | — |
@@ -471,7 +471,7 @@ T4: verificación loc. similares, T5: seguimiento 6 meses, T6: seguimiento 12 me
 - **HU-12:** Registro de primera visita-investigación con fecha límite calculada según región (Provincia sección 04)
 - **HU-13:** Registro de visitas adicionales de investigación
 - **HU-14:** Verificación post-medidas (tipo 3): fecha límite + registro cumplimiento/incumplimiento
-- **HU-15:** Verificación de localizaciones similares (tipo 4): fecha límite [D-03 POR DEFINIR] ⚠️ Bloqueada por: PD-01
+- **HU-15:** Verificación de localizaciones similares (tipo 4): fecha límite = fin_plazo + 7 días HÁBILES
 - **HU-16:** Seguimiento 6 meses (tipo 5): visitas por establecimiento principal y similares
 - **HU-17:** Seguimiento 12 meses / visita final (tipo 6)
 

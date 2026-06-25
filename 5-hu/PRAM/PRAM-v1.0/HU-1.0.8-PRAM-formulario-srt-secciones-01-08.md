@@ -40,8 +40,16 @@ Y el formulario SRT está habilitado para edición,
 - Sección 03: datos ART — campos readonly desde SAS: `razon_social_art`, `nro_poliza`. Campos editables en SIMP: ⚠️ confirmar lista contra formulario SRT vigente
 - Sección 04: lugar del accidente — `provincia: "Buenos Aires (GBA)"`, `fecha_hora_ocurrencia: "2026-06-18T09:30"`, `lugar: "Sector de prensas — Planta Principal"`, `descripcion: "El trabajador sufrió aplastamiento de mano derecha al quedar atrapado en la prensa hidráulica PH-04 durante la operación de retiro de piezas."`
 - Sección 05: codificación del accidente — `zona_cuerpo: "Mano derecha"`, `naturaleza_lesion: "Aplastamiento"`, `forma_accidente: "Atrapamiento"`, `agente_causante: "Prensa hidráulica"`
-- Sección 06/07: árbol de causas — causas identificadas: `["Ausencia de dispositivo de seguridad en prensa PH-04", "Falta de procedimiento escrito para el retiro de piezas", "Sin capacitación específica para la tarea"]` ⚠️ Confirmar número de sección exacto
-- Sección 08: FPA
+- Sección 06/07: árbol de causas ⚠️ confirmar número de sección exacto contra formulario SRT vigente
+  - Causas inmediatas: `["Mano en zona de peligro de prensa PH-04 durante retiro de piezas"]`
+  - Causas básicas: `["Ausencia de dispositivo de seguridad (resguardo fijo) en prensa PH-04", "Falta de procedimiento escrito para la operación de retiro de piezas"]`
+  - Causa raíz: `["Sin programa de identificación de riesgos en operaciones con prensas hidráulicas"]`
+  - Causas excluidas por metodología: `"Distracción del trabajador"` (normativamente inválida — Res. SRT 1392/2005)
+- Sección 08: FPA —
+  - `descripcion_fpa: "Riesgo de atrapamiento en prensas hidráulicas durante operación de retiro de piezas sin dispositivo de seguridad"`
+  - `trabajadores_expuestos: 12`
+  - `potencial_gravedad: "Severo — amputación de miembros superiores"`
+  - `replica_en_similares: true`
 Y hace clic en "Guardar progreso",
 **Entonces** el sistema guarda el formulario con estado `formulario_seccion_01_08: "en_progreso"`
 Y registra en historial: `"Formulario SRT secciones 01-08 actualizado por {usuario_bo} el 2026-06-20."`
@@ -51,8 +59,8 @@ Y permite continuar la edición en la próxima sesión
 
 ### Escenarios de Error / Edge Cases
 
-#### Escenario: BO intenta guardar sección 05 con "distracción del trabajador" como causa raíz
-**Dado que** el BO completó el árbol de causas en sección 06/07
+#### Escenario: BO intenta registrar "distracción del trabajador" como causa raíz en árbol de causas
+**Dado que** el BO está completando el árbol de causas en sección 06/07
 Y registró como causa raíz `causa_raiz: "Distracción del trabajador"`,
 **Cuando** el BO intenta guardar,
 **Entonces** el sistema muestra advertencia: `"La causa 'Distracción del trabajador' no es una causa raíz válida según la metodología de Árbol de Causas (Res. SRT 1392/2005). Las causas raíz deben ser disfunciones del sistema, no acciones del trabajador. ¿Deseás continuar de todos modos?"`

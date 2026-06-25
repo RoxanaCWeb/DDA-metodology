@@ -36,7 +36,8 @@ Y en SAS el siniestro `"SAS-2026-00789"` ahora tiene `patologia_trazadora: "Muer
 **Entonces** SIMP activa un PRAM para `"SAS-2026-00789"` con `estado: "activado"`
 Y registra `fecha_0 = "2026-06-14"` (fecha de ocurrencia original, no la fecha del cambio)
 Y calcula los plazos normativos del PRAM desde `"2026-06-14"`
-Y la alerta al BO incluye los días transcurridos desde la ocurrencia al momento de activación (ej: "Activado con X días de antigüedad desde la ocurrencia")
+Y el sistema calcula `dias_transcurridos: 6` (fórmula: `fecha_deteccion_cambio - fecha_0` = "2026-06-20" - "2026-06-14")
+Y la alerta al BO dice: `"⚠️ PRAM activado por evolución a mortal — SAS-2026-00789. Antigüedad: 6 días desde la ocurrencia (2026-06-14)."`
 Y el historial previo del caso ATE queda preservado y visible como referencia
 
 ---
@@ -76,6 +77,7 @@ Y el semáforo del PRAM muestra color rojo desde el momento de activación
 ## Datos y Reglas de Negocio
 
 - **RN-01**: `fecha_0` = `fecha_ocurrencia` original del siniestro. No es la fecha de detección del cambio.
+- `dias_transcurridos` = `fecha_deteccion_cambio - fecha_0`. Entero positivo. Calculado por el sistema al momento del sync.
 - **CTX-002**: Un siniestro grave puede evolucionar a mortal. El sistema no puede perder datos al cambiar de programa.
 - El historial de ATE previo es de solo lectura una vez que el PRAM está activo.
 

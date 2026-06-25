@@ -22,7 +22,7 @@ origin: PRD-Pram-v1.0
 - **Firma del representante de trabajadores**: El acta de cada visita debe ser firmada por el representante de trabajadores. Es un requisito normativo del PRAM.
 - **Plazo de 5 días hábiles**: Si el representante no firma en la primera verificación, el empleador (o la ART) tiene 5 días hábiles para registrar la firma. Si no se registra en ese plazo, la ART debe notificar a la SRT.
 - **RN-06**: La firma tiene plazo de 5 días hábiles desde la primera verificación. Si no se registra, se activa el flujo de notificación a SRT.
-- La "primera verificación" hace referencia a la primera visita de verificación completada (T3 o la primera visita donde corresponde firma del representante).
+- La firma aplica **exclusivamente en visitas de verificación** (T3, T4, T5, T6). Las visitas de investigación (T1, T2) no requieren esta firma. La "primera verificación" es **T3** — la primera visita de seguimiento post-investigación.
 
 ## Criterios de Aceptación
 
