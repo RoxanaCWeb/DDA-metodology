@@ -1,39 +1,63 @@
-import { Outlet } from "react-router-dom";
-import { ThemeToggle } from "@/components/common/ThemeToggle";
-import { UserSwitcher } from "../../features/demo/components/UserSwitcher";
-import { DevToolbar } from "@/components/debug/DevToolbar";
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { AppLayout } from 'ds-mpre-2026';
+import type { SidebarItem } from 'ds-mpre-2026';
+import { ShieldAlert, ClipboardList, LayoutGrid } from 'lucide-react';
+
+const BO_SIDEBAR_ITEMS: SidebarItem[] = [
+  {
+    id: 'siniestros',
+    label: 'Siniestros graves',
+    icon: ShieldAlert,
+    href: '/siniestros',
+  },
+];
+
+const PREVENTOR_SIDEBAR_ITEMS: SidebarItem[] = [
+  {
+    id: 'actividades',
+    label: 'Mis actividades',
+    icon: ClipboardList,
+    href: '/actividades',
+  },
+];
 
 export function MainLayout() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isPreventor = location.pathname.startsWith('/actividades');
+  const sidebarItems: SidebarItem[] = isPreventor
+    ? PREVENTOR_SIDEBAR_ITEMS
+    : BO_SIDEBAR_ITEMS;
+
+  const activeItems = sidebarItems.map((item) => ({
+    ...item,
+    active: location.pathname.startsWith(item.href ?? ''),
+  }));
+
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans flex flex-col">
-      {/* Navbar / Header */}
-      <header className="border-b p-4 flex justify-between items-center bg-card sticky top-0 z-10">
-        <div className="font-bold text-xl flex items-center gap-2">
-          🎫 TicketFlow
-        </div>
+    <AppLayout
+      sidebarItems={activeItems}
+      onSidebarItemClick={(item) => {
+        if (item.href) navigate(item.href);
+      }}
+      sidebarLogo={
         <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <UserSwitcher />
+          <LayoutGrid size={20} className="text-white" />
+          <span className="text-white font-semibold text-sm">SIMP</span>
         </div>
-      </header>
-
-      {/* Main Content Area - Outlet renders the child route */}
-      <main className="flex-1 container mx-auto p-4 md:p-6">
-        <Outlet />
-      </main>
-
-      {/* Footer Placeholder */}
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground bg-card/50">
-        <div className="container mx-auto">
-          <p>
-            © {new Date().getFullYear()} TicketFlow. Built with React
-            Boilerplate.
-          </p>
-        </div>
-      </footer>
-
-      {/* Debug Tools (Floating) */}
-      <DevToolbar />
-    </div>
+      }
+      headerTitle="PRAM — Siniestros graves"
+      headerActions={
+        <button
+          onClick={() => navigate(isPreventor ? '/siniestros' : '/actividades')}
+          className="text-xs px-3 py-1.5 rounded border border-border text-text-secondary hover:bg-background-alt transition-colors"
+        >
+          {isPreventor ? 'Vista BO' : 'Vista Preventor'}
+        </button>
+      }
+    >
+      <Outlet />
+    </AppLayout>
   );
 }

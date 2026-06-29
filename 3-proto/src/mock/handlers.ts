@@ -1,9 +1,11 @@
 import { http, HttpResponse, delay } from "msw";
 import { useDb } from "@/core/db/store";
+import { pramHandlers } from "@/features/pram/mocks/handlers";
 
 import { type User } from "@/core/db/store";
 
 export const handlers = [
+  ...pramHandlers,
   // Interceptar GET /api/users
   http.get("/api/users", async () => {
     await delay(500); // Simular latencia de red real

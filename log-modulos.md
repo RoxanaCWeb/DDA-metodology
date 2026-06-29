@@ -5,7 +5,7 @@ Se actualiza automáticamente con cada transición de fase.
 
 | Módulo | Suggest | Brief | Discovery | PRD | HU | Proto | Estado | Última actualización |
 |--------|---------|-------|-----------|-----|----|-------|--------|---------------------|
-| PRAM | ✓ | ✓ | — | draft | 33/33 draft | — | HUs generadas | 2026-06-22 |
+| PRAM | ✓ | ✓ | — | v2.0 draft | 16/16 draft (QA correcciones aplicadas) | — | QA-002 completado — 9 HUs corregidas | 2026-06-26 |
 
 ---
 
@@ -45,3 +45,5 @@ Se actualiza automáticamente con cada transición de fase.
 | 2026-06-17 | PRAM | brief → PRD draft | PRD-Pram-v1.0.md. 8 flujos, 19 RN, 32 HUs sugeridas. 4 definiciones pendientes (PD-01 a PD-04). PD-02 bloqueante HU-07. |
 | 2026-06-22 | PRAM | PRD → HUs generadas | 33 HUs en 5-hu/PRAM/PRAM-v1.0/. 31 en status draft. 2 blocked: HU-1.0.7 (PD-02 egreso anticipado), HU-1.0.15 (PD-01 hábiles/corridos T4). Discrepancia 24hs/72hs documentada en HU-1.0.28/HU-1.0.32. Notas PD-03 en HU-1.0.10, PD-04 en HU-1.0.12. |
 | 2026-06-22 | PRAM | HUs → QA Review | qa-review-pram-001.md/csv en 9-artifacts/. 42 hallazgos: 0 críticos, 8 altos, 24 medios, 10 bajos. Gap crítico: RN-15 sin HU (QA-038) → pendiente crear HU-1.0.34. |
+| 2026-06-26 | PRAM | v1.0 → v2.0 | Arquitectura unificada "Siniestros graves". 4 tabs: Información / Investigación / Visitas / Seguimiento. Árbol de causas nuevo. Establecimientos similares opción simple. PD-02 resuelto (T6 adelantada). De 33 a 16 HUs. PRD-Pram-v2.0.md + 5-hu/PRAM/PRAM-v2.0/ (16 HUs, status draft). |
+| 2026-06-26 | PRAM | QA Review v2.0 | qa-review-pram-002.md + .csv en 9-artifacts/. 20 hallazgos: 0 críticos, 5 altos, 8 medios, 7 bajos. 3 resueltos en sesión (QA2-004, QA2-011, QA2-013). 9 HUs corregidas: HU-2.0.3 (fecha), HU-2.0.4 (PDF+DJ+T6), HU-2.0.5/6 (nota pre-carga), HU-2.0.8 (actividad T1→preventor), HU-2.0.9 (T4 incumplimiento), HU-2.0.10 (T6 cancela+valor), HU-2.0.12 (reescritura flujo actividades), HU-2.0.14 (DJ→Tab Seguimiento), HU-2.0.15 (PDF habilita cierre). |
