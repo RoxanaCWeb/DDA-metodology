@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
 import { FormInput } from 'ds-mpre-2026';
 import { FormSelect } from 'ds-mpre-2026';
@@ -7,6 +7,7 @@ import type { SiniestroGrave } from '../types';
 
 interface Props {
   siniestro: SiniestroGrave;
+  onFpaChange?: (replicaEnSimilares: 'si' | 'no' | '') => void;
 }
 
 // ─── Section wrapper ────────────────────────────────────────────────────────
@@ -80,6 +81,15 @@ type Medida = { medida: string; hecho: string; fechaEjecucion: string; fechaVeri
 type Seguimiento = { medidaIdx: number; fechaPrevista: string; fechaVerificacion: string; resultado: string };
 type Responsable = { apellido: string; nombres: string; titulo: string; tipoRegistro: string };
 type Entrevistado = { apellido: string; nombres: string; cargo: string };
+
+type NivelCausa = 'causa_inmediata' | 'causa_basica' | 'causa_raiz';
+type HechoCausa = { descripcion: string; nivel: NivelCausa };
+interface FPA {
+  descripcion: string;
+  trabajadoresExpuestos: string;
+  potencialGravedad: string;
+  replicaEnSimilares: '' | 'si' | 'no';
+}
 
 interface FormState {
   // S01
@@ -163,14 +173,40 @@ function isComplete(values: string[]): boolean {
 
 // ─── Main component ──────────────────────────────────────────────────────────
 
-export function FormularioSRT({ siniestro }: Props) {
+function addDays(dateStr: string, days: number): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  date.setDate(date.getDate() + days);
+  return date.toISOString().split('T')[0];
+}
+
+export function FormularioSRT({ siniestro, onFpaChange }: Props) {
   const [form, setForm] = useState<FormState>(() => buildInitialState(siniestro));
   const [testigos, setTestigos] = useState<Testigo[]>([]);
   const [otrosAccidentados, setOtrosAccidentados] = useState<OtroAccidentado[]>([]);
+  const [hechos, setHechos] = useState<HechoCausa[]>([]);
+  const [fpa, setFpa] = useState<FPA>({ descripcion: '', trabajadoresExpuestos: '', potencialGravedad: '', replicaEnSimilares: '' });
+  // S09 presets
+  const [sinMedidas, setSinMedidas] = useState(false);
+  const [presetDias, setPresetDias] = useState<30 | 60 | 90 | null>(null);
+  const [fechaLimiteMedidas, setFechaLimiteMedidas] = useState('');
+  // Firma representante de trabajadores
+  const [firmaEstado, setFirmaEstado] = useState<'firmado' | 'ausente' | ''>('');
+  const [firmaFecha, setFirmaFecha] = useState('');
+  const [firmaMotivo, setFirmaMotivo] = useState('');
   const [medidas, setMedidas] = useState<Medida[]>([]);
   const [seguimientos, setSeguimientos] = useState<Seguimiento[]>([]);
   const [responsables] = useState<Responsable[]>([]);
   const [entrevistados, setEntrevistados] = useState<Entrevistado[]>([]);
+
+  useEffect(() => {
+    onFpaChange?.(fpa.replicaEnSimilares);
+  }, [fpa.replicaEnSimilares]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Fecha límite notificación SRT para ausencia de firma: fecha0 + 5 días hábiles (aprox +7 días naturales)
+  const fechaLimiteNotificacionSRT = siniestro.fecha0 ? addDays(siniestro.fecha0, 7) : '';
+  const hoy = new Date().toISOString().split('T')[0];
+  const firmaAusenciaVencida = firmaEstado === 'ausente' && fechaLimiteNotificacionSRT && hoy > fechaLimiteNotificacionSRT;
 
   const set = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -186,9 +222,12 @@ export function FormularioSRT({ siniestro }: Props) {
   const c06 = isComplete([form.s06_fecha, form.s06_hora, form.s06_descripcion]);
   const c07 = testigos.length > 0;
   const c08 = otrosAccidentados.length > 0;
+  const cArbol = hechos.some((h) => h.nivel === 'causa_raiz');
+  const cFpa = fpa.descripcion.trim() !== '' && fpa.replicaEnSimilares !== '';
   const c09 = medidas.length > 0;
   const c10 = seguimientos.length > 0;
   const c11 = isComplete([form.s11_observaciones]);
+  const cFirma = firmaEstado !== '';
   const c12 = isComplete([form.s12_apellido, form.s12_nombres, form.s12_titulo]);
 
   // Dynamic list helpers
@@ -230,6 +269,23 @@ export function FormularioSRT({ siniestro }: Props) {
   }
   function removeSeguimiento(i: number) {
     setSeguimientos((t) => t.filter((_, idx) => idx !== i));
+  }
+
+  function addHecho() {
+    setHechos((h) => [...h, { descripcion: '', nivel: 'causa_inmediata' }]);
+  }
+  function updateHecho(i: number, key: keyof HechoCausa, val: string) {
+    setHechos((h) => h.map((r, idx) => (idx === i ? { ...r, [key]: val } : r)));
+  }
+  function removeHecho(i: number) {
+    setHechos((h) => h.filter((_, idx) => idx !== i));
+  }
+
+  const INVALID_CAUSA_RAIZ_KEYWORDS = ['distracc', 'acto inseguro', 'descuido', 'imprudencia'];
+  function isCausaRaizInvalida(h: HechoCausa) {
+    if (h.nivel !== 'causa_raiz') return false;
+    const lower = h.descripcion.toLowerCase();
+    return INVALID_CAUSA_RAIZ_KEYWORDS.some((kw) => lower.includes(kw));
   }
 
   function addEntrevistado() {
@@ -316,6 +372,17 @@ export function FormularioSRT({ siniestro }: Props) {
   const tipoRegistroOpts = [
     { value: 'matricula', label: 'N° matrícula' },
     { value: 'leg', label: 'N° legajo' },
+  ];
+
+  const nivelCausaOpts = [
+    { value: 'causa_inmediata', label: 'Causa inmediata' },
+    { value: 'causa_basica', label: 'Causa básica' },
+    { value: 'causa_raiz', label: 'Causa raíz' },
+  ];
+
+  const replicaSimilaresOpts = [
+    { value: 'si', label: 'Sí — existen establecimientos con condiciones similares' },
+    { value: 'no', label: 'No — el riesgo es específico de este establecimiento' },
   ];
 
   const medidaIdxOpts = medidas.map((m, i) => ({
@@ -573,54 +640,250 @@ export function FormularioSRT({ siniestro }: Props) {
         </div>
       </SectionPanel>
 
-      {/* S09 — Medidas correctivas */}
-      <SectionPanel num="09" title="Medidas correctivas" complete={c09}>
+      {/* PRAM — Árbol de causas */}
+      <SectionPanel num="AC" title="PRAM — Árbol de causas" complete={cArbol}>
+        <p className="text-xs text-text-secondary mb-3">
+          Metodología multicausal obligatoria (Res. SRT 1392/2005). Registrá cada hecho identificado y clasificalo por nivel causal. Se requiere al menos una{' '}
+          <strong>causa raíz</strong> para cerrar la investigación.
+        </p>
+
+        {hechos.length === 0 && (
+          <p className="text-sm text-text-secondary">No se registraron hechos.</p>
+        )}
+
         <div className="space-y-3">
-          {medidas.map((m, i) => (
+          {hechos.map((h, i) => (
             <div key={i} className="border border-border rounded-md p-3 space-y-2 relative">
               <button
                 type="button"
-                onClick={() => removeMedida(i)}
+                onClick={() => removeHecho(i)}
                 className="absolute top-2 right-2 text-status-error-text hover:opacity-75"
               >
                 <Trash2 size={14} />
               </button>
-              <p className="text-xs font-semibold text-text-secondary">Medida {i + 1}</p>
-              <FormInput
-                id={`s09_medida_${i}`}
-                label="Medida correctiva"
-                value={m.medida}
-                onChange={(e) => updateMedida(i, 'medida', e.target.value)}
-              />
+              <p className="text-xs font-semibold text-text-secondary">Hecho {i + 1}</p>
               <div className="grid grid-cols-3 gap-3">
                 <FormInput
-                  id={`s09_hecho_${i}`}
-                  label="Hecho / descripción"
-                  value={m.hecho}
-                  onChange={(e) => updateMedida(i, 'hecho', e.target.value)}
+                  id={`ac_desc_${i}`}
+                  label="Descripción del hecho"
+                  value={h.descripcion}
+                  onChange={(e) => updateHecho(i, 'descripcion', e.target.value)}
+                  placeholder="Describí el hecho observado..."
+                  className="col-span-2"
                 />
-                <FormInput
-                  id={`s09_fechaEjecucion_${i}`}
-                  label="Fecha ejecución prevista"
-                  type="date"
-                  value={m.fechaEjecucion}
-                  onChange={(e) => updateMedida(i, 'fechaEjecucion', e.target.value)}
-                />
-                <FormInput
-                  id={`s09_fechaVerificacion_${i}`}
-                  label="Fecha verificación"
-                  type="date"
-                  value={m.fechaVerificacion}
-                  onChange={(e) => updateMedida(i, 'fechaVerificacion', e.target.value)}
+                <FormSelect
+                  id={`ac_nivel_${i}`}
+                  label="Nivel causal"
+                  options={nivelCausaOpts}
+                  value={h.nivel}
+                  onChange={(val) => updateHecho(i, 'nivel', val)}
+                  placeholder="Seleccionar"
                 />
               </div>
+              {isCausaRaizInvalida(h) && (
+                <div className="flex items-start gap-2 p-2 bg-status-warning-bg border border-status-warning-border rounded text-xs text-status-warning-text">
+                  <span className="mt-0.5 shrink-0">⚠</span>
+                  <span>
+                    Este hecho parece ser una distracción o acto inseguro del trabajador, que no son causas raíz válidas según la metodología (Res. SRT 1392/2005). Las causas raíz deben ser disfunciones del sistema. Podés guardar de todos modos.
+                  </span>
+                </div>
+              )}
             </div>
           ))}
-          {medidas.length === 0 && (
-            <p className="text-sm text-text-secondary">No se registraron medidas correctivas.</p>
-          )}
-          <AddButton label="Agregar medida" onClick={addMedida} />
         </div>
+
+        <AddButton label="Agregar hecho" onClick={addHecho} />
+
+        {hechos.length > 0 && (
+          <div className="mt-4 pt-4 border-t border-border space-y-1">
+            <p className="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-2">Resumen del árbol</p>
+            <div className="flex gap-4 text-xs">
+              {(['causa_inmediata', 'causa_basica', 'causa_raiz'] as NivelCausa[]).map((nivel) => {
+                const count = hechos.filter((h) => h.nivel === nivel).length;
+                const labels: Record<NivelCausa, string> = { causa_inmediata: 'Inmediata', causa_basica: 'Básica', causa_raiz: 'Raíz' };
+                return (
+                  <span
+                    key={nivel}
+                    className={`px-2 py-0.5 rounded border font-medium ${
+                      nivel === 'causa_raiz' && count === 0
+                        ? 'bg-status-error-bg text-status-error-text border-status-error-border'
+                        : count > 0
+                        ? 'bg-status-success-bg text-status-success-text border-status-success-border'
+                        : 'bg-background-subtle text-text-secondary border-border'
+                    }`}
+                  >
+                    {labels[nivel]}: {count}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </SectionPanel>
+
+      {/* PRAM — FPA */}
+      <SectionPanel num="FPA" title="PRAM — Factor Potencial de Accidente" complete={cFpa}>
+        <p className="text-xs text-text-secondary mb-3">
+          El FPA es la disfunción sistémica que trasciende el accidente individual. Determiná si el riesgo se replica en establecimientos similares.
+        </p>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <FormInput
+            id="fpa_descripcion"
+            label="Descripción del FPA"
+            value={fpa.descripcion}
+            onChange={(e) => setFpa((f) => ({ ...f, descripcion: e.target.value }))}
+            placeholder="Disfunción sistémica identificada..."
+            className="col-span-full"
+          />
+          <FormInput
+            id="fpa_trabajadores"
+            label="Trabajadores expuestos al mismo riesgo"
+            type="number"
+            value={fpa.trabajadoresExpuestos}
+            onChange={(e) => setFpa((f) => ({ ...f, trabajadoresExpuestos: e.target.value }))}
+            placeholder="Ej: 12"
+          />
+          <FormInput
+            id="fpa_gravedad"
+            label="Potencial gravedad"
+            value={fpa.potencialGravedad}
+            onChange={(e) => setFpa((f) => ({ ...f, potencialGravedad: e.target.value }))}
+            placeholder="Ej: Severo — amputación de miembros superiores"
+            className="col-span-2"
+          />
+        </div>
+        <div className="mt-3">
+          <FormSelect
+            id="fpa_replica"
+            label="¿El riesgo se replica en establecimientos similares?"
+            options={replicaSimilaresOpts}
+            value={fpa.replicaEnSimilares}
+            onChange={(val) => setFpa((f) => ({ ...f, replicaEnSimilares: val as FPA['replicaEnSimilares'] }))}
+            placeholder="Seleccionar"
+          />
+        </div>
+        {fpa.replicaEnSimilares === 'si' && (
+          <div className="mt-2 flex items-start gap-2 p-3 bg-status-info-bg border border-status-info-border rounded text-xs text-status-info-text">
+            <span className="mt-0.5 shrink-0">ℹ</span>
+            <span>
+              Con <strong>replica_en_similares = Sí</strong>, se habilitará la sección "Establecimientos similares" en el Tab Seguimiento y se programarán visitas T4 al confirmar los similares.
+            </span>
+          </div>
+        )}
+      </SectionPanel>
+
+      {/* S09 — Medidas correctivas */}
+      <SectionPanel num="09" title="Medidas correctivas" complete={c09 || sinMedidas}>
+        {/* Toggle sin medidas */}
+        <label className="flex items-center gap-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={sinMedidas}
+            onChange={(e) => {
+              setSinMedidas(e.target.checked);
+              if (e.target.checked) {
+                setMedidas([]);
+                setFechaLimiteMedidas('');
+                setPresetDias(null);
+              }
+            }}
+            className="accent-brand-primary"
+          />
+          <span className="text-sm text-text-primary">Sin medidas técnicas</span>
+          <span className="text-xs text-text-secondary">(indicar motivo en Observaciones — sección 11)</span>
+        </label>
+
+        {!sinMedidas && (
+          <>
+            {/* Presets fecha límite */}
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-text-secondary">Fecha límite de implementación de medidas</p>
+              <div className="flex items-center gap-2 flex-wrap">
+                {([30, 60, 90] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => {
+                      setPresetDias(d);
+                      setFechaLimiteMedidas(addDays(siniestro.fecha0, d));
+                    }}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors ${
+                      presetDias === d
+                        ? 'bg-brand-primary text-white border-brand-primary'
+                        : 'bg-background border-border text-text-primary hover:bg-background-subtle'
+                    }`}
+                  >
+                    {d} días
+                  </button>
+                ))}
+                <span className="text-xs text-text-tertiary">o ajustar manualmente:</span>
+                <input
+                  type="date"
+                  value={fechaLimiteMedidas}
+                  min={siniestro.fecha0}
+                  onChange={(e) => {
+                    setFechaLimiteMedidas(e.target.value);
+                    setPresetDias(null);
+                  }}
+                  className="text-xs border border-border rounded px-2 py-1.5 bg-background text-text-primary focus:outline-none focus:ring-1 focus:ring-ring"
+                />
+              </div>
+              {fechaLimiteMedidas && (
+                <p className="text-xs text-text-secondary">
+                  Fecha límite acordada: <strong className="text-text-primary">{fechaLimiteMedidas}</strong>
+                  {presetDias && <span className="text-text-tertiary ml-1">(preset {presetDias} días desde Fecha 0)</span>}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              {medidas.map((m, i) => (
+                <div key={i} className="border border-border rounded-md p-3 space-y-2 relative">
+                  <button
+                    type="button"
+                    onClick={() => removeMedida(i)}
+                    className="absolute top-2 right-2 text-status-error-text hover:opacity-75"
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                  <p className="text-xs font-semibold text-text-secondary">Medida {i + 1}</p>
+                  <FormInput
+                    id={`s09_medida_${i}`}
+                    label="Medida correctiva"
+                    value={m.medida}
+                    onChange={(e) => updateMedida(i, 'medida', e.target.value)}
+                  />
+                  <div className="grid grid-cols-3 gap-3">
+                    <FormInput
+                      id={`s09_hecho_${i}`}
+                      label="Hecho / descripción"
+                      value={m.hecho}
+                      onChange={(e) => updateMedida(i, 'hecho', e.target.value)}
+                    />
+                    <FormInput
+                      id={`s09_fechaEjecucion_${i}`}
+                      label="Fecha ejecución prevista"
+                      type="date"
+                      value={m.fechaEjecucion}
+                      onChange={(e) => updateMedida(i, 'fechaEjecucion', e.target.value)}
+                    />
+                    <FormInput
+                      id={`s09_fechaVerificacion_${i}`}
+                      label="Fecha verificación"
+                      type="date"
+                      value={m.fechaVerificacion}
+                      onChange={(e) => updateMedida(i, 'fechaVerificacion', e.target.value)}
+                    />
+                  </div>
+                </div>
+              ))}
+              {medidas.length === 0 && (
+                <p className="text-sm text-text-secondary">No se registraron medidas correctivas.</p>
+              )}
+              <AddButton label="Agregar medida" onClick={addMedida} />
+            </div>
+          </>
+        )}
       </SectionPanel>
 
       {/* S10 — Seguimiento de implementación */}
@@ -679,6 +942,72 @@ export function FormularioSRT({ siniestro }: Props) {
           rows={5}
           placeholder="Observaciones adicionales del investigador..."
         />
+      </SectionPanel>
+
+      {/* PRAM — Firma del representante de trabajadores */}
+      <SectionPanel num="RT" title="PRAM — Firma del representante de trabajadores" complete={cFirma}>
+        <p className="text-xs text-text-secondary mb-3">
+          La firma del representante de los trabajadores es requerida por la Res. SRT 1392/2005. Si no firma, se debe notificar a la SRT dentro de los 5 días hábiles desde la visita T1 (plazo estimado: Fecha 0 + 7 días).
+        </p>
+        <div className="flex gap-6 mb-4">
+          {(['firmado', 'ausente'] as const).map((opt) => (
+            <label key={opt} className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                name="firma_estado"
+                value={opt}
+                checked={firmaEstado === opt}
+                onChange={() => setFirmaEstado(opt)}
+                className="accent-brand-primary"
+              />
+              <span className="text-sm text-text-primary capitalize">{opt === 'firmado' ? 'Firmó el formulario' : 'No firmó / Ausente'}</span>
+            </label>
+          ))}
+        </div>
+
+        {firmaEstado === 'firmado' && (
+          <FormInput
+            id="firma_fecha"
+            label="Fecha de firma"
+            type="date"
+            value={firmaFecha}
+            onChange={(e) => setFirmaFecha(e.target.value)}
+          />
+        )}
+
+        {firmaEstado === 'ausente' && (
+          <div className="space-y-3">
+            <FormTextarea
+              id="firma_motivo"
+              label="Motivo de ausencia"
+              value={firmaMotivo}
+              onChange={(e) => setFirmaMotivo(e.target.value)}
+              rows={2}
+              placeholder="Ej: El delegado no concurrió a la visita..."
+            />
+            {fechaLimiteNotificacionSRT && (
+              <div className={`flex items-start gap-2 p-3 rounded border text-xs ${firmaAusenciaVencida ? 'bg-status-error-bg border-status-error-border text-status-error-text' : 'bg-status-warning-bg border-status-warning-border text-status-warning-text'}`}>
+                <span className="mt-0.5 shrink-0">{firmaAusenciaVencida ? '⛔' : '⚠'}</span>
+                <div className="space-y-1">
+                  <p>
+                    {firmaAusenciaVencida
+                      ? `Plazo vencido — Debías notificar la ausencia de firma a la SRT antes del ${fechaLimiteNotificacionSRT}.`
+                      : `Notificá la ausencia de firma a la SRT antes del ${fechaLimiteNotificacionSRT} (5 días hábiles desde T1).`}
+                  </p>
+                  {firmaAusenciaVencida && (
+                    <button
+                      type="button"
+                      onClick={() => alert('Generación de PDF de ausencia (simulado)')}
+                      className="font-semibold underline hover:no-underline"
+                    >
+                      Generar PDF de ausencia →
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </SectionPanel>
 
       {/* S12 — Responsables */}
@@ -754,6 +1083,14 @@ export function FormularioSRT({ siniestro }: Props) {
             setForm(buildInitialState(siniestro));
             setTestigos([]);
             setOtrosAccidentados([]);
+            setHechos([]);
+            setFpa({ descripcion: '', trabajadoresExpuestos: '', potencialGravedad: '', replicaEnSimilares: '' });
+            setSinMedidas(false);
+            setPresetDias(null);
+            setFechaLimiteMedidas('');
+            setFirmaEstado('');
+            setFirmaFecha('');
+            setFirmaMotivo('');
             setMedidas([]);
             setSeguimientos([]);
             setEntrevistados([]);

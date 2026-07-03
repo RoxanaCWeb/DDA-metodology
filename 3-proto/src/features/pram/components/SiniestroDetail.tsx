@@ -36,6 +36,24 @@ import { useSiniestro } from '../hooks/usePram';
 import { FormularioSRT } from './FormularioSRT';
 import type { PramEstado, VisitaEstado, TipoVisita, Visita } from '../types';
 
+// ─── Constantes de documentos requeridos por tipo de visita ──────────────────
+
+const DOCS_REQUERIDOS: Record<TipoVisita, string[]> = {
+  T1: ['Acta de instauración de PRAM', 'Informe de investigación', 'Acta/constancia de visita', 'Fotos/anexos', 'Evaluación de riesgos', 'Medidas de control y fechas', 'Relevamiento de similares'],
+  T2: ['Informe de investigación', 'Acta/constancia de visita', 'Fotos/anexos'],
+  T3: ['Acta/constancia de visita', 'Constancia verificación post-medidas', 'Fotos/anexos'],
+  T4: ['Acta/constancia de visita', 'Constancia verificación similares', 'Fotos/anexos'],
+  T5: ['Acta/constancia de visita', 'Constancia verificación 6 meses', 'Fotos/anexos'],
+  T6: ['Acta/constancia de visita', 'Constancia verificación final', 'Fotos/anexos'],
+};
+
+interface DocumentoMock {
+  id: string;
+  tipo: string;
+  nombre: string;
+  fechaSubida: string;
+}
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function fmtDate(iso?: string) {
@@ -163,9 +181,258 @@ function TabInformacion({ siniestro }: { siniestro: ReturnType<typeof useSiniest
 
 // ─── Tab: Investigación ───────────────────────────────────────────────────────
 
-function TabInvestigacion({ siniestro }: { siniestro: ReturnType<typeof useSiniestro>['data'] }) {
+function TabInvestigacion({
+  siniestro,
+  onFpaChange,
+}: {
+  siniestro: ReturnType<typeof useSiniestro>['data'];
+  onFpaChange: (v: 'si' | 'no' | '') => void;
+}) {
   if (!siniestro) return null;
-  return <FormularioSRT siniestro={siniestro} />;
+  return <FormularioSRT siniestro={siniestro} onFpaChange={onFpaChange} />;
+}
+
+// ─── Drawer: Registrar visita (resultado + documentos) ───────────────────────
+
+const RESULTADO_OPTS = [
+  { value: 'Medidas implementadas', label: 'Medidas implementadas' },
+  { value: 'Medidas no implementadas', label: 'Medidas no implementadas' },
+  { value: 'Medidas permanentes implementadas', label: 'Medidas permanentes implementadas' },
+  { value: 'Sin novedad', label: 'Sin novedad' },
+];
+
+function VisitaRegistrarDrawer({
+  visita,
+  open,
+  onClose,
+  onGuardar,
+}: {
+  visita: Visita | null;
+  open: boolean;
+  onClose: () => void;
+  onGuardar: (visitaId: string, resultado: string) => void;
+}) {
+  const [seccion, setSeccion] = useState<'resultado' | 'documentos'>('resultado');
+  const [resultado, setResultado] = useState('');
+  const [observaciones, setObservaciones] = useState('');
+  const [documentos, setDocumentos] = useState<DocumentoMock[]>([]);
+  const [tipoDoc, setTipoDoc] = useState('');
+  const [docNombre, setDocNombre] = useState('');
+  const [reclasificarId, setReclasificarId] = useState<string | null>(null);
+  const [reclasificarTipo, setReclasificarTipo] = useState('');
+
+  if (!visita) return null;
+
+  const tiposDisponibles = DOCS_REQUERIDOS[visita.tipo] ?? [];
+  const tipoOpts = tiposDisponibles.map((t) => ({ value: t, label: t }));
+
+  function handleSimularSubida() {
+    if (!tipoDoc || !docNombre) return;
+    if (!docNombre.toLowerCase().endsWith('.pdf')) {
+      alert('Solo se aceptan archivos PDF.');
+      return;
+    }
+    const nuevo: DocumentoMock = {
+      id: `DOC-${Date.now()}`,
+      tipo: tipoDoc,
+      nombre: docNombre,
+      fechaSubida: new Date().toISOString().split('T')[0],
+    };
+    setDocumentos((d) => [...d, nuevo]);
+    setTipoDoc('');
+    setDocNombre('');
+  }
+
+  function handleEliminar(id: string) {
+    const doc = documentos.find((d) => d.id === id);
+    const esUnicoDelTipo = documentos.filter((d) => d.tipo === doc?.tipo).length === 1;
+    const esRequerido = tiposDisponibles.includes(doc?.tipo ?? '');
+    if (esUnicoDelTipo && esRequerido) {
+      if (!confirm(`Al eliminar este documento la visita quedará sin "${doc?.tipo}", que es requerido. ¿Confirmar eliminación?`)) return;
+    }
+    setDocumentos((d) => d.filter((doc) => doc.id !== id));
+  }
+
+  function handleReclasificar() {
+    if (!reclasificarId || !reclasificarTipo) return;
+    setDocumentos((d) =>
+      d.map((doc) => (doc.id === reclasificarId ? { ...doc, tipo: reclasificarTipo } : doc))
+    );
+    setReclasificarId(null);
+    setReclasificarTipo('');
+  }
+
+  const docsSubidos = new Set(documentos.map((d) => d.tipo));
+  const docsFaltantes = tiposDisponibles.filter((t) => !docsSubidos.has(t));
+
+  return (
+    <Drawer
+      open={open}
+      onClose={onClose}
+      title={`Registrar — ${TIPO_VISITA_LABEL[visita.tipo]}`}
+      subtitle={`Preventor: ${visita.preventor} · Límite: ${fmtDate(visita.fechaLimite)}`}
+      size="md"
+      footer={
+        <div className="flex justify-end gap-3">
+          <Button variant="outline" size="sm" onClick={onClose}>Cancelar</Button>
+          <Button
+            size="sm"
+            disabled={seccion === 'resultado' && !resultado}
+            onClick={() => {
+              if (seccion === 'resultado' && resultado) {
+                onGuardar(visita.id, resultado);
+                onClose();
+              }
+            }}
+          >
+            {seccion === 'resultado' ? 'Guardar resultado' : 'Cerrar'}
+          </Button>
+        </div>
+      }
+    >
+      <div className="flex flex-col h-full">
+        {/* Tab toggle */}
+        <div className="flex gap-1 p-4 border-b border-border">
+          {(['resultado', 'documentos'] as const).map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setSeccion(s)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors capitalize ${
+                seccion === s
+                  ? 'bg-brand-primary text-white'
+                  : 'text-text-secondary hover:bg-background-subtle'
+              }`}
+            >
+              {s === 'resultado' ? 'Resultado' : `Documentos ${documentos.length > 0 ? `(${documentos.length})` : ''}`}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          {seccion === 'resultado' && (
+            <>
+              {visita.estado === 'vencida' && (
+                <div className="p-3 bg-status-error-bg border border-status-error-border rounded text-xs text-status-error-text">
+                  Esta visita está vencida. Registrá el resultado y justificá la demora en observaciones.
+                </div>
+              )}
+              <FormSelect
+                id="reg_resultado"
+                label="Resultado de la visita *"
+                options={RESULTADO_OPTS}
+                value={resultado}
+                onChange={setResultado}
+                placeholder="Seleccionar resultado"
+              />
+              <FormTextarea
+                id="reg_observaciones"
+                label="Observaciones"
+                value={observaciones}
+                onChange={(e) => setObservaciones(e.target.value)}
+                rows={4}
+                placeholder="Describí lo observado durante la visita..."
+              />
+            </>
+          )}
+
+          {seccion === 'documentos' && (
+            <>
+              {/* Semáforo documental */}
+              {docsFaltantes.length === 0 ? (
+                <div className="p-3 bg-status-success-bg border border-status-success-border rounded text-xs text-status-success-text">
+                  ● Documentación completa — todos los documentos requeridos están subidos.
+                </div>
+              ) : (
+                <div className="p-3 bg-status-warning-bg border border-status-warning-border rounded text-xs text-status-warning-text space-y-1">
+                  <p className="font-semibold">Documentos faltantes:</p>
+                  <ul className="list-disc list-inside">
+                    {docsFaltantes.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                </div>
+              )}
+
+              {/* Subir documento */}
+              <div className="border border-border rounded-md p-3 space-y-3">
+                <p className="text-xs font-semibold text-text-secondary">Subir documento (solo PDF)</p>
+                <FormSelect
+                  id="doc_tipo"
+                  label="Tipo de documento *"
+                  options={tipoOpts}
+                  value={tipoDoc}
+                  onChange={setTipoDoc}
+                  placeholder="Seleccionar tipo"
+                />
+                <FormInput
+                  id="doc_nombre"
+                  label="Nombre del archivo (simulado)"
+                  value={docNombre}
+                  onChange={(e) => setDocNombre(e.target.value)}
+                  placeholder="Ej: acta-visita-T1.pdf"
+                />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!tipoDoc || !docNombre}
+                  onClick={handleSimularSubida}
+                >
+                  + Registrar documento
+                </Button>
+              </div>
+
+              {/* Lista de documentos subidos */}
+              {documentos.length > 0 && (
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold text-text-secondary">Documentos registrados</p>
+                  {documentos.map((doc) => (
+                    <div key={doc.id} className="flex items-center justify-between gap-3 p-2 border border-border rounded text-xs">
+                      <div>
+                        <p className="font-medium text-text-primary">{doc.nombre}</p>
+                        <p className="text-text-secondary">{doc.tipo} · {doc.fechaSubida}</p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {reclasificarId === doc.id ? (
+                          <>
+                            <select
+                              value={reclasificarTipo}
+                              onChange={(e) => setReclasificarTipo(e.target.value)}
+                              className="text-xs border border-border rounded px-2 py-1 bg-background text-text-primary focus:outline-none"
+                            >
+                              <option value="">Seleccionar tipo</option>
+                              {tiposDisponibles.map((t) => <option key={t} value={t}>{t}</option>)}
+                            </select>
+                            <button type="button" onClick={handleReclasificar} className="text-brand-primary font-semibold hover:underline">OK</button>
+                            <button type="button" onClick={() => setReclasificarId(null)} className="text-text-secondary hover:underline">✕</button>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => { setReclasificarId(doc.id); setReclasificarTipo(doc.tipo); }}
+                              className="text-brand-primary hover:underline"
+                            >
+                              Reclasificar
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleEliminar(doc.id)}
+                              className="text-status-error-text hover:underline"
+                            >
+                              Eliminar
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </Drawer>
+  );
 }
 
 // ─── Tab: Visitas — DataTable + Drawer ───────────────────────────────────────
@@ -186,13 +453,22 @@ const TIPO_VISITA_OPTS = [
   { value: 'T6', label: 'T6 — Seguimiento 12 meses' },
 ];
 
-function TabVisitas({ visitas, estado }: { visitas: Visita[]; estado: PramEstado }) {
+function TabVisitas({
+  visitas,
+  estado,
+  onResultadoRegistrado,
+}: {
+  visitas: Visita[];
+  estado: PramEstado;
+  onResultadoRegistrado?: (visitaId: string, resultado: string) => void;
+}) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [nuevaTipo, setNuevaTipo] = useState('');
   const [nuevaFecha, setNuevaFecha] = useState('');
   const [nuevaPreventor, setNuevaPreventor] = useState('');
-
-  const vencidas = visitas.filter((v) => v.estado === 'vencida');
+  const [visitaSeleccionada, setVisitaSeleccionada] = useState<Visita | null>(null);
+  const [registrarOpen, setRegistrarOpen] = useState(false);
+  const [visitasLocales, setVisitasLocales] = useState<Visita[]>(visitas);
 
   const visitaColumns: ColumnDef<Visita>[] = [
     {
@@ -249,10 +525,33 @@ function TabVisitas({ visitas, estado }: { visitas: Visita[]; estado: PramEstado
       enableSorting: false,
       cell: ({ row }) =>
         row.original.estado === 'pendiente' || row.original.estado === 'vencida' ? (
-          <button className="text-xs text-brand-primary hover:underline">Registrar</button>
-        ) : null,
+          <button
+            className="text-xs text-brand-primary hover:underline font-medium"
+            onClick={() => { setVisitaSeleccionada(row.original); setRegistrarOpen(true); }}
+          >
+            Registrar
+          </button>
+        ) : (
+          <button
+            className="text-xs text-text-tertiary hover:underline"
+            onClick={() => { setVisitaSeleccionada(row.original); setRegistrarOpen(true); }}
+          >
+            Ver docs
+          </button>
+        ),
     },
   ];
+
+  const vencidas = visitasLocales.filter((v) => v.estado === 'vencida');
+
+  function handleGuardarResultado(visitaId: string, resultado: string) {
+    setVisitasLocales((prev) =>
+      prev.map((v) =>
+        v.id === visitaId ? { ...v, estado: 'completada' as const, resultado: resultado as Visita['resultado'] } : v
+      )
+    );
+    onResultadoRegistrado?.(visitaId, resultado);
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -278,14 +577,14 @@ function TabVisitas({ visitas, estado }: { visitas: Visita[]; estado: PramEstado
           ) : null
         }
       >
-        {visitas.length === 0 ? (
+        {visitasLocales.length === 0 ? (
           <div className="text-sm text-text-secondary text-center py-8">
             Sin visitas programadas.
           </div>
         ) : (
           <DataTable
             columns={visitaColumns}
-            data={visitas}
+            data={visitasLocales}
             isLoading={false}
             emptyMessage="Sin visitas."
           />
@@ -343,6 +642,13 @@ function TabVisitas({ visitas, estado }: { visitas: Visita[]; estado: PramEstado
           />
         </div>
       </Drawer>
+
+      <VisitaRegistrarDrawer
+        visita={visitaSeleccionada}
+        open={registrarOpen}
+        onClose={() => setRegistrarOpen(false)}
+        onGuardar={handleGuardarResultado}
+      />
     </div>
   );
 }
@@ -370,8 +676,73 @@ const MEDIDAS_S09_PLACEHOLDER = [
   'Mantenimiento preventivo de maquinaria conforme al plan establecido',
 ];
 
-function TabSeguimiento() {
-  const [djSimilares, setDjSimilares] = useState<'si' | 'no' | ''>('');
+// ─── Semáforo helpers ──────────────────────────────────────────────────────────
+
+type SemaforoNivel = 'verde' | 'amarillo' | 'rojo';
+
+function getSemaforoVisita(v: Visita): SemaforoNivel {
+  if (v.estado === 'vencida') return 'rojo';
+  if (v.estado === 'completada') return 'verde';
+  return 'amarillo';
+}
+
+function getSemaforoGeneral(visitas: Visita[]): SemaforoNivel {
+  if (visitas.length === 0) return 'verde';
+  if (visitas.some((v) => v.estado === 'vencida')) return 'rojo';
+  if (visitas.some((v) => v.estado === 'pendiente')) return 'amarillo';
+  return 'verde';
+}
+
+function SemaforoBadge({ nivel, label }: { nivel: SemaforoNivel; label?: string }) {
+  const cls = {
+    verde: 'bg-status-success-bg text-status-success-text border-status-success-border',
+    amarillo: 'bg-status-warning-bg text-status-warning-text border-status-warning-border',
+    rojo: 'bg-status-error-bg text-status-error-text border-status-error-border',
+  }[nivel];
+  const dot = { verde: '●', amarillo: '●', rojo: '●' }[nivel];
+  return (
+    <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded border ${cls}`}>
+      {dot} {label ?? nivel.charAt(0).toUpperCase() + nivel.slice(1)}
+    </span>
+  );
+}
+
+// ─── Tab: Seguimiento ─────────────────────────────────────────────────────────
+
+function TabSeguimiento({
+  replicaEnSimilares,
+  visitas,
+  resultadosVisitas,
+  pdfEgresoGenerado,
+  onGenerarPdfEgreso,
+  fecha0,
+}: {
+  replicaEnSimilares: 'si' | 'no' | '';
+  visitas: Visita[];
+  resultadosVisitas: Record<string, string>;
+  pdfEgresoGenerado: boolean;
+  onGenerarPdfEgreso: () => void;
+  fecha0: string;
+}) {
+  // Detectar visitas con incumplimiento (por mock estado o por resultado registrado)
+  const visitasIncumplimiento = visitas.filter(
+    (v) =>
+      resultadosVisitas[v.id] === 'Medidas no implementadas' ||
+      v.resultado === 'Medidas no implementadas'
+  );
+  const visitaT6 = visitas.find((v) => v.tipo === 'T6');
+  const t6Completada =
+    visitaT6?.estado === 'completada' ||
+    resultadosVisitas[visitaT6?.id ?? ''] === 'Medidas permanentes implementadas';
+  const hoy = new Date().toISOString().split('T')[0];
+  const fechaMinEgreso = fecha0
+    ? new Date(new Date(fecha0).setFullYear(new Date(fecha0).getFullYear() + 1))
+        .toISOString()
+        .split('T')[0]
+    : '';
+  const [djSimilares, setDjSimilares] = useState<'si' | 'no' | ''>(() =>
+    replicaEnSimilares === 'si' ? 'si' : replicaEnSimilares === 'no' ? 'no' : ''
+  );
   const [establecimientos, setEstablecimientos] = useState<EstablecimientoSimilarLocal[]>([]);
   const [drawerEstOpen, setDrawerEstOpen] = useState(false);
   const [newRazonSocial, setNewRazonSocial] = useState('');
@@ -423,6 +794,48 @@ function TabSeguimiento() {
 
   return (
     <div className="flex flex-col gap-4">
+      {/* Semáforo de completitud */}
+      <SectionContainer title="Completitud documental">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-4 py-1">
+            <span className="text-xs font-semibold text-text-secondary uppercase tracking-wide">Estado general</span>
+            <SemaforoBadge nivel={getSemaforoGeneral(visitas)} />
+          </div>
+          {visitas.length === 0 ? (
+            <p className="text-sm text-text-secondary">Sin visitas programadas.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className="text-left text-xs font-semibold text-text-secondary py-2 pr-4">Visita</th>
+                    <th className="text-left text-xs font-semibold text-text-secondary py-2 pr-4">Fecha límite</th>
+                    <th className="text-left text-xs font-semibold text-text-secondary py-2 pr-4">Estado</th>
+                    <th className="text-left text-xs font-semibold text-text-secondary py-2">Semáforo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visitas.map((v) => (
+                    <tr key={v.id} className="border-b border-border last:border-0">
+                      <td className="py-2 pr-4 text-xs font-medium text-text-primary">{TIPO_VISITA_LABEL[v.tipo]}</td>
+                      <td className="py-2 pr-4 text-xs text-text-secondary whitespace-nowrap">{fmtDate(v.fechaLimite)}</td>
+                      <td className="py-2 pr-4">
+                        <StatusBadge variant={visitaVariant(v.estado)} size="sm">
+                          {VISITA_ESTADO_LABELS[v.estado]}
+                        </StatusBadge>
+                      </td>
+                      <td className="py-2">
+                        <SemaforoBadge nivel={getSemaforoVisita(v)} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </SectionContainer>
+
       <SectionContainer title="Medidas permanentes — seguimiento">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -459,6 +872,21 @@ function TabSeguimiento() {
           ) : null
         }
       >
+        {replicaEnSimilares === '' && (
+          <div className="p-3 bg-background-subtle border border-border rounded-md">
+            <p className="text-xs text-text-secondary">
+              Esta sección se habilita según el campo <strong>FPA — replica_en_similares</strong> del árbol de causas. Completá el FPA en la pestaña <strong>Investigación</strong> para activarla.
+            </p>
+          </div>
+        )}
+        {replicaEnSimilares === 'no' && (
+          <div className="p-3 bg-background-subtle border border-border rounded-md">
+            <p className="text-xs text-text-secondary">
+              El FPA indica que el riesgo <strong>no se replica</strong> en establecimientos similares. No se requiere DJ de similares para este caso.
+            </p>
+          </div>
+        )}
+        {replicaEnSimilares === 'si' && (
         <div className="space-y-4">
           <p className="text-sm text-text-primary">
             ¿Se realizaron acciones preventivas en establecimientos con condiciones similares al del accidente?
@@ -566,6 +994,78 @@ function TabSeguimiento() {
               ))}
             </div>
           )}
+        </div>
+        )}
+      </SectionContainer>
+
+      <SectionContainer title="Notificaciones SRT">
+        <div className="flex flex-col gap-3">
+          {/* PDF de incumplimiento */}
+          <div
+            className={`rounded-lg border p-4 flex items-start justify-between gap-4 ${
+              visitasIncumplimiento.length > 0
+                ? 'border-status-error-border bg-status-error-bg'
+                : 'border-border bg-background-subtle opacity-60'
+            }`}
+          >
+            <div>
+              <p className="text-sm font-semibold text-text-primary">PDF de incumplimiento (24 hs)</p>
+              <p className="text-xs text-text-secondary mt-1">
+                Se genera cuando una visita registra "Medidas no implementadas". Plazo normativo: 24 hs desde la visita.
+              </p>
+              {visitasIncumplimiento.length > 0 && (
+                <p className="text-xs font-medium text-status-error-text mt-1">
+                  {visitasIncumplimiento.length} visita{visitasIncumplimiento.length > 1 ? 's' : ''} con incumplimiento detectado
+                </p>
+              )}
+            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={visitasIncumplimiento.length === 0}
+              onClick={() => alert('Generando PDF de incumplimiento SRT...')}
+            >
+              Generar PDF
+            </Button>
+          </div>
+
+          {/* PDF de egreso */}
+          <div
+            className={`rounded-lg border p-4 flex items-start justify-between gap-4 ${
+              t6Completada && hoy >= fechaMinEgreso
+                ? 'border-status-success-border bg-status-success-bg'
+                : 'border-border bg-background-subtle opacity-60'
+            }`}
+          >
+            <div>
+              <p className="text-sm font-semibold text-text-primary">PDF de egreso (72 hs — habilita cierre del PRAM)</p>
+              <p className="text-xs text-text-secondary mt-1">
+                Disponible cuando T6 está completada con "Medidas permanentes implementadas" y se superaron 12 meses desde la Fecha 0.
+                {fechaMinEgreso && (
+                  <span className="block mt-0.5">Habilitado a partir del: {fmtDate(fechaMinEgreso)}</span>
+                )}
+              </p>
+              {pdfEgresoGenerado && (
+                <p className="text-xs font-medium text-status-success-text mt-1">PDF generado — el PRAM puede cerrarse</p>
+              )}
+            </div>
+            <Button
+              size="sm"
+              variant={pdfEgresoGenerado ? 'outline' : 'primary'}
+              disabled={!(t6Completada && hoy >= fechaMinEgreso) || pdfEgresoGenerado}
+              onClick={onGenerarPdfEgreso}
+            >
+              {pdfEgresoGenerado ? 'Generado ✓' : 'Generar PDF'}
+            </Button>
+          </div>
+
+          {/* PDF de ausencia de firma */}
+          <div className="rounded-lg border border-border bg-background-subtle p-4">
+            <p className="text-sm font-semibold text-text-primary">PDF de ausencia de firma — representante trabajadores (5 días hábiles)</p>
+            <p className="text-xs text-text-secondary mt-1">
+              Se gestiona desde la sección <strong>RT</strong> en la pestaña <strong>Investigación</strong>. El botón de generación aparece automáticamente cuando venció el plazo de 7 días sin firma.
+            </p>
+          </div>
         </div>
       </SectionContainer>
 
@@ -817,8 +1317,12 @@ export function SiniestroDetail() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('informacion');
   const [modal, setModal] = useState<TransitionModal | null>(null);
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
+  const [iniciarDrawerOpen, setIniciarDrawerOpen] = useState(false);
+  const [preventorSeleccionado, setPreventorSeleccionado] = useState('');
   const [estado, setEstado] = useState<PramEstado | null>(null);
-  const [pdfGenerado] = useState(false);
+  const [pdfGenerado, setPdfGenerado] = useState(false);
+  const [resultadosVisitas, setResultadosVisitas] = useState<Record<string, string>>({});
+  const [replicaEnSimilares, setReplicaEnSimilares] = useState<'si' | 'no' | ''>('');
 
   const currentEstado = estado ?? siniestro?.estado ?? 'pendiente';
 
@@ -846,17 +1350,14 @@ export function SiniestroDetail() {
   });
 
   function handleIniciarInvestigacion() {
-    setModal({
-      open: true,
-      title: '¿Iniciar investigación?',
-      description: 'Se asignará el PRAM al preventor y se creará la visita T1 automáticamente.',
-      confirmLabel: 'Iniciar investigación',
-      variant: 'info',
-      onConfirm: () => {
-        setEstado('en_investigacion');
-        setModal(null);
-      },
-    });
+    setPreventorSeleccionado('');
+    setIniciarDrawerOpen(true);
+  }
+
+  function handleConfirmarInicio() {
+    if (!preventorSeleccionado) return;
+    setEstado('en_investigacion');
+    setIniciarDrawerOpen(false);
   }
 
   function handleIniciarSeguimiento() {
@@ -905,13 +1406,21 @@ export function SiniestroDetail() {
                 subtitle={`${siniestro.pramId} · ${siniestro.empleador}`}
               />
               <div className="flex items-center gap-3 shrink-0 mt-1">
-                {siniestro.alertas > 0 && (
-                  <AlertBanner
-                    variant="warning"
-                    title={`${siniestro.alertas} alerta${siniestro.alertas > 1 ? 's' : ''} de vencimiento`}
-                    className="py-2 text-xs"
-                  />
-                )}
+                {siniestro.alertas > 0 && (() => {
+                  const vencidas = siniestro.visitas.filter((v) => v.estado === 'vencida');
+                  const pendientesCercanas = siniestro.visitas.filter((v) => v.estado === 'pendiente');
+                  const variant = vencidas.length > 0 ? 'error' : 'warning';
+                  const title = vencidas.length > 0
+                    ? `${vencidas.length} visita${vencidas.length > 1 ? 's' : ''} vencida${vencidas.length > 1 ? 's' : ''}: ${vencidas.map((v) => TIPO_VISITA_LABEL[v.tipo]).join(', ')}`
+                    : `${pendientesCercanas.length} visita${pendientesCercanas.length > 1 ? 's' : ''} próxima${pendientesCercanas.length > 1 ? 's' : ''} a vencer`;
+                  return (
+                    <AlertBanner
+                      variant={variant}
+                      title={title}
+                      className="py-2 text-xs"
+                    />
+                  );
+                })()}
                 <div className="flex flex-col items-end gap-1">
                   <StatusBadge variant={estadoVariant(currentEstado)}>
                     {ESTADO_LABELS[currentEstado]}
@@ -946,12 +1455,30 @@ export function SiniestroDetail() {
           <TabInformacion siniestro={{ ...siniestro, estado: currentEstado }} />
         )}
         {activeTab === 'investigacion' && (
-          <TabInvestigacion siniestro={{ ...siniestro, estado: currentEstado }} />
+          <TabInvestigacion
+            siniestro={{ ...siniestro, estado: currentEstado }}
+            onFpaChange={setReplicaEnSimilares}
+          />
         )}
         {activeTab === 'visitas' && (
-          <TabVisitas visitas={siniestro.visitas} estado={currentEstado} />
+          <TabVisitas
+            visitas={siniestro.visitas}
+            estado={currentEstado}
+            onResultadoRegistrado={(id, res) =>
+              setResultadosVisitas((prev) => ({ ...prev, [id]: res }))
+            }
+          />
         )}
-        {activeTab === 'seguimiento' && <TabSeguimiento />}
+        {activeTab === 'seguimiento' && (
+          <TabSeguimiento
+            replicaEnSimilares={replicaEnSimilares}
+            visitas={siniestro.visitas}
+            resultadosVisitas={resultadosVisitas}
+            pdfEgresoGenerado={pdfGenerado}
+            onGenerarPdfEgreso={() => setPdfGenerado(true)}
+            fecha0={siniestro.fecha0}
+          />
+        )}
       </DetailPageTemplate>
 
       {modal && (
@@ -974,6 +1501,48 @@ export function SiniestroDetail() {
           setCancelModalOpen(false);
         }}
       />
+
+      {/* Drawer: Iniciar investigación con preventor */}
+      <Drawer
+        open={iniciarDrawerOpen}
+        onClose={() => setIniciarDrawerOpen(false)}
+        title="Iniciar investigación"
+        subtitle="Asigná el preventor para crear la visita T1 automáticamente"
+        size="sm"
+        footer={
+          <div className="flex justify-end gap-3">
+            <Button variant="outline" size="sm" onClick={() => setIniciarDrawerOpen(false)}>
+              Cancelar
+            </Button>
+            <Button
+              size="sm"
+              disabled={!preventorSeleccionado}
+              onClick={handleConfirmarInicio}
+            >
+              Iniciar investigación
+            </Button>
+          </div>
+        }
+      >
+        <div className="flex flex-col gap-4 p-4">
+          <AlertBanner
+            variant="info"
+            title="Se creará la visita T1 automáticamente"
+            description="El plazo depende de la provincia: CABA/GBA = 72hs, resto del país = 7 días desde Fecha 0."
+          />
+          <FormSelect
+            id="iniciar_preventor"
+            label="Preventor asignado *"
+            options={PREVENTOR_OPTS}
+            value={preventorSeleccionado}
+            onChange={setPreventorSeleccionado}
+            placeholder="Seleccionar preventor"
+          />
+          {!preventorSeleccionado && (
+            <p className="text-xs text-status-error-text">Debe asignar un preventor para iniciar la investigación.</p>
+          )}
+        </div>
+      </Drawer>
     </>
   );
 }

@@ -141,16 +141,33 @@ const COLUMNS: ColumnDef<SiniestroGrave>[] = [
       ),
   },
   {
-    accessorKey: 'alertas',
-    header: '',
+    id: 'semaforo',
+    header: 'Semáforo',
     enableSorting: false,
-    cell: ({ row }) =>
-      row.original.alertas > 0 ? (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-status-error-text bg-status-error-bg border border-status-error-border rounded-full px-2 py-0.5 whitespace-nowrap">
-          <AlertCircle size={10} />
-          {row.original.alertas}
+    cell: ({ row }) => {
+      const { alertas, visitasResumidas = [] } = row.original;
+      const hayVencida = visitasResumidas.some((v) => v.estado === 'vencida');
+      if (alertas === 0 && !hayVencida) {
+        return (
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-status-success-text bg-status-success-bg border border-status-success-border rounded-full px-2 py-0.5">
+            ● Verde
+          </span>
+        );
+      }
+      if (hayVencida || alertas > 1) {
+        return (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-status-error-text bg-status-error-bg border border-status-error-border rounded-full px-2 py-0.5 whitespace-nowrap">
+            <AlertCircle size={10} />
+            Rojo — {alertas} alerta{alertas !== 1 ? 's' : ''}
+          </span>
+        );
+      }
+      return (
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-status-warning-text bg-status-warning-bg border border-status-warning-border rounded-full px-2 py-0.5 whitespace-nowrap">
+          ● Amarillo
         </span>
-      ) : null,
+      );
+    },
   },
 ];
 
